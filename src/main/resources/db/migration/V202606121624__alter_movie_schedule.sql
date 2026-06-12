@@ -1,0 +1,1 @@
+ALTER TABLE movie_schedules DROP movies_id;
