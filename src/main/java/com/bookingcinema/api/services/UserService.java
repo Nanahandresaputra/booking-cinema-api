@@ -6,12 +6,16 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.bookingcinema.api.config.SecurityConfig;
 import com.bookingcinema.api.dto.request.RequestUserDto;
 import com.bookingcinema.api.dto.response.ResponseUserDto;
 import com.bookingcinema.api.entity.UserEntity;
@@ -19,12 +23,13 @@ import com.bookingcinema.api.exception.ResourceNotFoundException;
 import com.bookingcinema.api.repository.UserRepository;
 
 @Service
-public class UserService {
+public class UserService implements UserDetailsService {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder pwEncoder;
+    private UserRepository userRepository;
 
-    public UserService(UserRepository userRepository, PasswordEncoder pwEncoder) {
+    private PasswordEncoder pwEncoder;
+
+    public UserService(UserRepository userRepository, @Lazy PasswordEncoder pwEncoder) {
         this.userRepository = userRepository;
         this.pwEncoder = pwEncoder;
     }
@@ -38,10 +43,16 @@ public class UserService {
                 .collect(Collectors.<ResponseUserDto>toList());
     }
 
-    public ResponseUserDto getOneUserByEmail(String email){
+    @Override
+    public UserDetails loadUserByUsername(String email) {
         UserEntity user = userRepository.findByEmail(email).orElseThrow((() -> new ResourceNotFoundException()));
 
-        return ResponseUserDto.builder().id(user.getId()).name(user.getName()).email(user.getEmail()).role(user.getRole()).build();
+        UserDetails userDetails = User.withUsername(user.getEmail())
+                .password(user.getPassword())
+                .roles(user.getRole())
+                .build();
+
+        return userDetails;
     }
 
     public String crateUserForAdmin(RequestUserDto request) {

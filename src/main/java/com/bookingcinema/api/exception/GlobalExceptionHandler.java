@@ -1,5 +1,7 @@
 package com.bookingcinema.api.exception;
 
+import java.nio.file.AccessDeniedException;
+
 import javax.naming.AuthenticationException;
 
 import org.hibernate.exception.ConstraintViolationException;
@@ -8,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -19,6 +22,8 @@ import com.bookingcinema.api.dto.common.WebResponseDto;
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(DataIntegrityViolationException.class)
@@ -72,8 +77,16 @@ public class GlobalExceptionHandler {
                 .message("Unauthorized").build();
     }
 
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    @ExceptionHandler(InsufficientAuthenticationException.class)
+    public WebResponseDto<String> exception(InsufficientAuthenticationException exception) {
+        return WebResponseDto.<String>builder().respCode(HttpStatus.FORBIDDEN.value())
+                .message("Forbidden").build();
+    }
+
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(Exception.class)
+    
     public WebResponseDto<String> exception(Exception exception) {
         log.error(exception.getClass().getTypeName());
         return WebResponseDto.<String>builder().respCode(HttpStatus.INTERNAL_SERVER_ERROR.value())

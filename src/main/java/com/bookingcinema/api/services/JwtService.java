@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
@@ -21,17 +22,17 @@ public class JwtService {
     @Value("${jwt.token.secret}")
     public static String secretKey;
 
-    public String generateToken(String email){
+    public String generateToken(String username){
         Map<String, Object> claims = new HashMap<>();
-        return createToken(claims, email);
+        return createToken(claims, username);
 
 
     }
 
-    private String createToken (Map<String, Object> claims, String email){
+    private String createToken (Map<String, Object> claims, String username){
         return Jwts.builder()
                 .setClaims(claims)
-                .setSubject(email)
+                .setSubject(username)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30))
                 .signWith(getSignKey(), SignatureAlgorithm.HS256)
@@ -43,7 +44,7 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String extractEmail(String token){
+    public String extractUsername(String token){
         return extractClaim(token, Claims::getSubject);
     }
 
@@ -68,9 +69,9 @@ public class JwtService {
         return extractExpiration(token).before(new Date());
     }
 
-    public Boolean validateToken(String token, UserService userService){
-        final String email= extractEmail(token);
-        return (email.equals(userService.getOneUserByEmail(email)) && !isTokenExpired(token));
+    public Boolean validateToken(String token, UserDetails userDetails){
+        final String username= extractUsername(token);
+        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
     
 }
