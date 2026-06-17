@@ -19,5 +19,16 @@ import lombok.Setter;
 public class WebResponseDto<T> {
     private int respCode;
     private String message;
+
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    private int pageNo;
+
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    private int pageSize;
+
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    private long total;
+    
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
     private T data;
 }
