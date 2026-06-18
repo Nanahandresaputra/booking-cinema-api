@@ -1,4 +1,4 @@
-package com.bookingcinema.api.dto.request;
+package com.bookingcinema.api.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class RequestRegister {
+public class ResponseCategoryDto {
     private String id;
+    private String name;
 }

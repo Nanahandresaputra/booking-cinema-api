@@ -28,31 +28,36 @@ public class SecurityConfig {
 
     private UserDetailsService userDetailsService;
 
-      private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+    private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+
     private final CustomAccessDeniedHandler accessDeniedHandler;
 
-    public SecurityConfig(@Lazy JwtAuthFilter jwtAuthFilter, UserDetailsService userDetailsService, CustomAuthenticationEntryPoint authenticationEntryPoint, CustomAccessDeniedHandler accessDeniedHandler) {
+    public SecurityConfig(@Lazy JwtAuthFilter jwtAuthFilter, UserDetailsService userDetailsService,
+            CustomAuthenticationEntryPoint authenticationEntryPoint, CustomAccessDeniedHandler accessDeniedHandler) {
         this.jwtAuthFilter = jwtAuthFilter;
         this.userDetailsService = userDetailsService;
 
-         this.authenticationEntryPoint = authenticationEntryPoint;
+        this.authenticationEntryPoint = authenticationEntryPoint;
         this.accessDeniedHandler = accessDeniedHandler;
     }
 
     @Bean
     protected SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login", "/auth/register").permitAll()
-                        .requestMatchers("/users/**").hasAllAuthorities("admin")
+                // .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+                // .formLogin(form -> form.disable())
+                // .httpBasic(basic -> basic.disable());
+
+                .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login",
+                        "/auth/register").permitAll()
+                        .requestMatchers("/users/**").hasRole("admin")
                         .anyRequest().authenticated())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-                 .exceptionHandling(exception -> exception
-                .authenticationEntryPoint(authenticationEntryPoint) // Handles 401
-                .accessDeniedHandler(accessDeniedHandler)           // Handles 403
-            );;
-        // .formLogin(form -> form.disable())
-        // .httpBasic(basic -> basic.disable());
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(authenticationEntryPoint) // Handles 401
+                        .accessDeniedHandler(accessDeniedHandler) // Handles 403
+                );
 
         return httpSecurity.build();
     }

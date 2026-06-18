@@ -1,12 +1,10 @@
 package com.bookingcinema.api.services;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -60,7 +58,7 @@ public class UserService implements UserDetailsService {
 
         byte[] rawPw = Base64.getDecoder().decode(request.getPassword());
 
-        String decodePw = new String(rawPw);
+        String decodePw = new String(rawPw, StandardCharsets.UTF_8);
 
         user.setName(request.getName());
         user.setEmail(request.getEmail());

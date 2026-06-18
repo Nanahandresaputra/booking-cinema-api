@@ -20,7 +20,7 @@ import io.jsonwebtoken.security.Keys;
 public class JwtService {
 
     @Value("${jwt.token.secret}")
-    public static String secretKey;
+    public String secretKey;
 
     public String generateToken(String username){
         Map<String, Object> claims = new HashMap<>();
@@ -30,13 +30,21 @@ public class JwtService {
     }
 
     private String createToken (Map<String, Object> claims, String username){
-        return Jwts.builder()
-                .setClaims(claims)
-                .setSubject(username)
-                .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30))
-                .signWith(getSignKey(), SignatureAlgorithm.HS256)
-                .compact();
+
+        long nowMillis = System.currentTimeMillis();
+    Date now = new Date(nowMillis);
+    
+    // 30 menit = 1800000 milidetik
+    long expiryMillis = nowMillis + (1000 * 60 * 30); 
+    Date validity = new Date(expiryMillis);
+
+       return Jwts.builder()
+            .setClaims(claims)
+            .setSubject(username)
+            .setIssuedAt(now)
+            .setExpiration(validity)
+            .signWith(getSignKey(), SignatureAlgorithm.HS256)
+            .compact();
     }
 
     private Key getSignKey(){
@@ -60,8 +68,9 @@ public class JwtService {
     public Claims extractAllClaims(String token){
         return Jwts.parserBuilder()
                     .setSigningKey(getSignKey())
+                    .setAllowedClockSkewSeconds(60)
                     .build()
-                    .parseClaimsJwt(token)
+                    .parseClaimsJws(token)
                     .getBody();
     }
 
@@ -69,9 +78,12 @@ public class JwtService {
         return extractExpiration(token).before(new Date());
     }
 
-    public Boolean validateToken(String token, UserDetails userDetails){
-        final String username= extractUsername(token);
-        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
-    }
+  public Boolean validateToken(String token, UserDetails userDetails) {
+    final String username = extractUsername(token);
+    // Lakukan trim dan pastikan tidak sensitif terhadap huruf kapital
+    boolean isUsernameMatch = username.trim().equalsIgnoreCase(userDetails.getUsername().trim());
+    
+    return (isUsernameMatch && !isTokenExpired(token));
+}
     
 }

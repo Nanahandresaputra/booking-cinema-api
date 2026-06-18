@@ -28,5 +28,5 @@ public class RequestUserDto {
 
     @NotNull(groups = OnCreate.class)
     @NotBlank
-    private byte[] password;
+    private String password;
 }

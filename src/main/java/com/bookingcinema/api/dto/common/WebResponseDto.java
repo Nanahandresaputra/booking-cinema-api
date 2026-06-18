@@ -29,6 +29,8 @@ public class WebResponseDto<T> {
     @JsonInclude(JsonInclude.Include.NON_DEFAULT)
     private long total;
     
-    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
     private T data;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String token;
 }
