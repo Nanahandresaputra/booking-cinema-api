@@ -23,9 +23,9 @@ import com.bookingcinema.api.repository.UserRepository;
 @Service
 public class UserService implements UserDetailsService {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    private PasswordEncoder pwEncoder;
+    private final PasswordEncoder pwEncoder;
 
     public UserService(UserRepository userRepository, @Lazy PasswordEncoder pwEncoder) {
         this.userRepository = userRepository;

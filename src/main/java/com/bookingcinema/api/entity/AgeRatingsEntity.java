@@ -35,6 +35,9 @@ public class AgeRatingsEntity {
     @Column(length = 50, unique = true, nullable = false)
     private String code;
 
+    @Column(name = "logo_img", length = 500)
+    private String logoImg;
+
     @Column(name = "created_at", updatable = false)
     @CreationTimestamp
     private OffsetDateTime createdAt;
