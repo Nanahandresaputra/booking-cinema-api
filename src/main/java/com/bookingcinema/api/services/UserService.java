@@ -37,7 +37,9 @@ public class UserService implements UserDetailsService {
         Page<UserEntity> users = userRepository.findAll(pageable);
 
         return users
-                .stream().map(user -> ResponseUserDto.builder().id(user.getId()).name(user.getName())
+                .stream().map(user -> ResponseUserDto.builder()
+                        .id(user.getId())
+                        .name(user.getName())
                         .email(user.getEmail()).role(user.getRole()).build())
                 .collect(Collectors.<ResponseUserDto>toList());
     }

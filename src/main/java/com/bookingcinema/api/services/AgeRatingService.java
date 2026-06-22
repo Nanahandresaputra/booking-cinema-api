@@ -3,6 +3,8 @@ package com.bookingcinema.api.services;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,15 +27,16 @@ public class AgeRatingService {
         this.utilityTools = utilityTools;
     }
 
-    public List<ResponseAgeRatingDto> getAgeRatings() {
-        List<AgeRatingsEntity> ageRatingsData = ageRatingRepository.findAll();
+    public List<ResponseAgeRatingDto> getAgeRatings(Pageable pageable) {
+        Page<AgeRatingsEntity> ageRatingsData = ageRatingRepository.findAll(pageable);
 
         return ageRatingsData.stream().map((ageRating) -> ResponseAgeRatingDto.builder()
                 .id(ageRating.getId())
                 .name(ageRating.getName())
                 .code(ageRating.getCode())
                 .logoImg(ageRating.getLogoImg())
-                .build()).collect(Collectors.toList());
+                .build())
+        .collect(Collectors.<ResponseAgeRatingDto>toList());
     }
 
     @Transactional
