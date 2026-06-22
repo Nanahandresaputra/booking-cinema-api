@@ -18,10 +18,13 @@ import software.amazon.awssdk.services.s3.S3Configuration;
 
 @Configuration
 @EnableConfigurationProperties(CloudfareR2PropertiesDto.class)
-@RequiredArgsConstructor
 public class CloudfareR2Config {
 
     private final CloudfareR2PropertiesDto cloudfareR2Properties;
+
+    public CloudfareR2Config(CloudfareR2PropertiesDto cloudfareR2Properties){
+        this.cloudfareR2Properties = cloudfareR2Properties;
+    }
 
     @Bean
     public S3Client s3Client() {

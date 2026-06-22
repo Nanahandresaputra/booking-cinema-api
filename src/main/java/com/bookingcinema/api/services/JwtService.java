@@ -17,6 +17,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 @Component
+
 public class JwtService {
 
     @Value("${jwt.token.secret}")

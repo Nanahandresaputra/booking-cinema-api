@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.bookingcinema.api.dto.request.RequestCategoryDto;
 import com.bookingcinema.api.dto.response.ResponseCategoryDto;
@@ -32,6 +33,7 @@ public class CategoryService {
         return categoriesData;
     }
 
+    @Transactional
     public String createCategory(RequestCategoryDto request) {
         CategoriesEntity category = new CategoriesEntity();
 

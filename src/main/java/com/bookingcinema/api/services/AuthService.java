@@ -7,6 +7,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.bookingcinema.api.dto.request.RequestLoginDto;
 import com.bookingcinema.api.dto.request.RequestUserDto;
@@ -49,6 +50,7 @@ public class AuthService {
                 return userData;
         }
 
+        @Transactional
         public String registerCustomer(RequestUserDto request) {
                 UserEntity user = new UserEntity();
 
