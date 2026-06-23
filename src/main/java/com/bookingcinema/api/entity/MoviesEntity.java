@@ -1,6 +1,7 @@
 package com.bookingcinema.api.entity;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
@@ -13,6 +14,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -65,6 +67,9 @@ public class MoviesEntity {
 
     @Column(length = 500)
     private String writer;
+
+    @OneToMany(mappedBy = "movie")
+    private List<MovieCategoryPivotEntity> categories;
 
     @Column(name = "created_at", updatable = false)
     @CreationTimestamp

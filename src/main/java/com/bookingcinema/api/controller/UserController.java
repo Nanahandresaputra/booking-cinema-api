@@ -6,14 +6,11 @@ import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestUserDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
 import com.bookingcinema.api.dto.response.ResponseUserDto;
-import com.bookingcinema.api.exception.GlobalExceptionHandler;
 import com.bookingcinema.api.repository.UserRepository;
 import com.bookingcinema.api.services.UserService;
 
 import java.util.List;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;

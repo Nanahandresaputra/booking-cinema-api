@@ -27,6 +27,6 @@ public class RequestAgeRatingDto {
     private String code;
 
     @NotNull(groups = OnCreate.class)
-    MultipartFile logo;
+    private MultipartFile logo;
 
 }

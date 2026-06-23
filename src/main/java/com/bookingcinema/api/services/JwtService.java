@@ -17,74 +17,75 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 @Component
-
 public class JwtService {
 
     @Value("${jwt.token.secret}")
     public String secretKey;
 
-    public String generateToken(String username){
+    @Value("${jwt.token.expires}")
+    public int expireMinute;
+
+    public String generateToken(String username) {
         Map<String, Object> claims = new HashMap<>();
         return createToken(claims, username);
 
-
     }
 
-    private String createToken (Map<String, Object> claims, String username){
+    private String createToken(Map<String, Object> claims, String username) {
 
         long nowMillis = System.currentTimeMillis();
-    Date now = new Date(nowMillis);
-    
-    // 30 menit = 1800000 milidetik
-    long expiryMillis = nowMillis + (1000 * 60 * 30); 
-    Date validity = new Date(expiryMillis);
+        Date now = new Date(nowMillis);
 
-       return Jwts.builder()
-            .setClaims(claims)
-            .setSubject(username)
-            .setIssuedAt(now)
-            .setExpiration(validity)
-            .signWith(getSignKey(), SignatureAlgorithm.HS256)
-            .compact();
+        // 30 menit = 1800000 milidetik
+        long expiryMillis = nowMillis + (1000 * 60 * expireMinute);
+        Date validity = new Date(expiryMillis);
+
+        return Jwts.builder()
+                .setClaims(claims)
+                .setSubject(username)
+                .setIssuedAt(now)
+                .setExpiration(validity)
+                .signWith(getSignKey(), SignatureAlgorithm.HS256)
+                .compact();
     }
 
-    private Key getSignKey(){
+    private Key getSignKey() {
         byte[] keyBytes = Decoders.BASE64.decode(secretKey);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String extractUsername(String token){
+    public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
-    public Date extractExpiration(String token){
+    public Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
 
-    public <T> T extractClaim (String token, Function<Claims, T> claimsResolver){
+    public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
         final Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);
     }
 
-    public Claims extractAllClaims(String token){
+    public Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
-                    .setSigningKey(getSignKey())
-                    .setAllowedClockSkewSeconds(60)
-                    .build()
-                    .parseClaimsJws(token)
-                    .getBody();
+                .setSigningKey(getSignKey())
+                .setAllowedClockSkewSeconds(60)
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
     }
 
-    private Boolean isTokenExpired(String token){
+    private Boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
 
-  public Boolean validateToken(String token, UserDetails userDetails) {
-    final String username = extractUsername(token);
-    // Lakukan trim dan pastikan tidak sensitif terhadap huruf kapital
-    boolean isUsernameMatch = username.trim().equalsIgnoreCase(userDetails.getUsername().trim());
-    
-    return (isUsernameMatch && !isTokenExpired(token));
-}
-    
+    public Boolean validateToken(String token, UserDetails userDetails) {
+        final String username = extractUsername(token);
+        // Lakukan trim dan pastikan tidak sensitif terhadap huruf kapital
+        boolean isUsernameMatch = username.trim().equalsIgnoreCase(userDetails.getUsername().trim());
+
+        return (isUsernameMatch && !isTokenExpired(token));
+    }
+
 }

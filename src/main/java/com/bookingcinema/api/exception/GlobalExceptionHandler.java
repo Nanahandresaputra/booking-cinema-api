@@ -31,8 +31,6 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    
-
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(DataIntegrityViolationException.class)
     public WebResponseDto<String> exception(DataIntegrityViolationException exception) {
@@ -70,12 +68,21 @@ public class GlobalExceptionHandler {
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public WebResponseDto<String> exception(ResourceNotFoundException exception) {
+
+        return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
+                "Bad Request.")
+                .build();
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(IllegalArgumentException.class)
     public WebResponseDto<String> exception(IllegalArgumentException exception, HttpServletRequest request) {
 
-         String requestBody = getRequestBody(request);
+        String requestBody = getRequestBody(request);
 
-        log.error("Exception occurred at URI: {} | Body: {} | Error: {}", 
+        log.error("Exception occurred at URI: {} | Body: {} | Error: {}",
                 request.getRequestURI(), requestBody, exception.getMessage(), exception);
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
@@ -103,13 +110,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BadCredentialsException.class)
     public WebResponseDto<String> exception(BadCredentialsException exception) {
 
-
         return WebResponseDto.<String>builder().respCode(HttpStatus.UNAUTHORIZED.value())
                 .message("Invalid email or password.").build();
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler (NoResourceFoundException.class)
+    @ExceptionHandler(NoResourceFoundException.class)
     public WebResponseDto<String> exception(NoResourceFoundException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value())
@@ -132,15 +138,14 @@ public class GlobalExceptionHandler {
 
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(Exception.class)
-    
+
     public WebResponseDto<String> exception(Exception exception) {
 
         log.error(exception.getClass().getName());
-        
+
         return WebResponseDto.<String>builder().respCode(HttpStatus.INTERNAL_SERVER_ERROR.value())
                 .message("Internal Server Error").build();
     }
-
 
     private String getRequestBody(HttpServletRequest request) {
         // Check if the request is our cached wrapper
