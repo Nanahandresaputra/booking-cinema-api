@@ -38,7 +38,7 @@ public class UtilityTools {
         this.cloudfareR2Properties = cloudfareR2Properties;
     }
 
-    public String uploadImageToR2(MultipartFile file, String name, List<String> allowedType) {
+    public String uploadImageToR2(MultipartFile file, String folderTarget, String name, List<String> allowedType) {
 
         try {
 
@@ -74,7 +74,7 @@ public class UtilityTools {
 
             String strDate = LocalDateTime.now().format(formatDate);
 
-            String filename = "age_ratings/" + name.toLowerCase().replaceAll(" ", "") + strDate + ".webp";
+            String filename = folderTarget + "/" + name.toLowerCase().replaceAll(" ", "") + strDate + ".webp";
 
             PutObjectRequest putObjectRequest = PutObjectRequest.builder()
                     .bucket(cloudfareR2Properties.getBucketName())

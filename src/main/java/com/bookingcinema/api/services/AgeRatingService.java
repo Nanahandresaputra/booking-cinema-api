@@ -42,7 +42,7 @@ public class AgeRatingService {
     @Transactional
     public String createAgeRating(RequestAgeRatingDto request) {
 
-        String uploadedImg = utilityTools.uploadImageToR2(request.getLogo(), request.getName(),
+        String uploadedImg = utilityTools.uploadImageToR2(request.getLogo(), "age_ratings", request.getName(),
                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
         AgeRatingsEntity ageRating = new AgeRatingsEntity();
@@ -72,7 +72,7 @@ public class AgeRatingService {
 
         if (request.getLogo() != null) {
 
-            String uploadedImg = utilityTools.uploadImageToR2(request.getLogo(), request.getName(),
+            String uploadedImg = utilityTools.uploadImageToR2(request.getLogo(), "movie", request.getName(),
                     ConstantValue.ALLOWED_TYPES_IMAGE);
 
             utilityTools.deleteImageFromR2(exitingAgeRating.getLogoImg());

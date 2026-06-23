@@ -67,12 +67,12 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(ResourceNotFoundException.class)
     public WebResponseDto<String> exception(ResourceNotFoundException exception) {
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
-                "Bad Request.")
+        return WebResponseDto.<String>builder().respCode(HttpStatus.NOT_FOUND.value()).message(
+                "Data not found.")
                 .build();
     }
 

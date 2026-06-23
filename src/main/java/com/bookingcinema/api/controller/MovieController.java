@@ -17,6 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -34,7 +35,7 @@ public class MovieController {
     }
 
     @GetMapping
-    public WebResponseDto<List<ResponseMovieDto>> getMethodName(
+    public WebResponseDto<List<ResponseMovieDto>> getMovies(
             @RequestParam(required = false, defaultValue = "1") int pageNo,
             @RequestParam(required = false, defaultValue = "10") int pageSize) {
         List<ResponseMovieDto> movieDatas = movieService.getMovies(PageRequest.of(pageNo - 1, pageSize));
@@ -44,6 +45,17 @@ public class MovieController {
                 .pageSize(pageSize)
                 .total(movieRepository.count())
                 .data(movieDatas)
+                .build();
+    }
+
+    @GetMapping("/{id}")
+    public WebResponseDto<ResponseMovieDto> getMethodName(
+            @PathVariable String id) {
+                
+        ResponseMovieDto movieData = movieService.getMovieDetail(id);
+
+        return WebResponseDto.<ResponseMovieDto>builder().respCode(HttpStatus.OK.value())
+                .data(movieData)
                 .build();
     }
 

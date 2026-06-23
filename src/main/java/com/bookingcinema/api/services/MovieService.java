@@ -56,26 +56,46 @@ public class MovieService {
                 return movieDatas.stream().map((movie) -> ResponseMovieDto.builder()
                                 .id(movie.getId())
                                 .name(movie.getName())
-                                .synopsis(movie.getSynopsis())
-                                .categories(movie.getCategories().stream()
+                                .ageRating(ResponseAgeRatingDto.builder()
+                                                .id(movie.getAgeRating().getId())
+                                                .name(movie.getAgeRating().getName())
+                                                .code(movie.getAgeRating().getCode())
+                                                .logoImg(movie.getAgeRating().getLogoImg())
+                                                .build())
+                                .movieRating(movie.getMovieRating())
+                                .posterImg(movie.getPosterImg())
+                                .build()).collect(Collectors.toList());
+        }
+
+        public ResponseMovieDto getMovieDetail(String id) {
+
+                MoviesEntity movieData = movieRepository.findById(id)
+                                .orElseThrow(() -> new ResourceNotFoundException());
+
+                return ResponseMovieDto.builder()
+                                .id(movieData.getId())
+                                .name(movieData.getName())
+                                .synopsis(movieData.getSynopsis())
+                                .categories(movieData.getCategories().stream()
                                                 .map((category) -> ResponseCategoryDto.builder()
                                                                 .id(category.getCategory().getId())
                                                                 .name(category.getCategory().getName()).build())
                                                 .collect(Collectors.toList()))
                                 .ageRating(ResponseAgeRatingDto.builder()
-                                                .id(movie.getAgeRating().getId())
-                                                .name(movie.getAgeRating().getName())
-                                                .logoImg(movie.getAgeRating().getLogoImg())
+                                                .id(movieData.getAgeRating().getId())
+                                                .name(movieData.getAgeRating().getName())
+                                                .code(movieData.getAgeRating().getCode())
+                                                .logoImg(movieData.getAgeRating().getLogoImg())
                                                 .build())
-                                .movieRating(movie.getMovieRating())
-                                .posterImg(movie.getPosterImg())
-                                .bannerImg(movie.getBannerImg())
-                                .trailterUrl(movie.getTrailerUrl())
-                                .duration(movie.getDuration())
-                                .producer(movie.getProducer())
-                                .castMember(movie.getCastMember())
-                                .writer(movie.getWriter())
-                                .build()).collect(Collectors.toList());
+                                .movieRating(movieData.getMovieRating())
+                                .posterImg(movieData.getPosterImg())
+                                .bannerImg(movieData.getBannerImg())
+                                .trailterUrl(movieData.getTrailerUrl())
+                                .duration(movieData.getDuration())
+                                .producer(movieData.getProducer())
+                                .castMember(movieData.getCastMember())
+                                .writer(movieData.getWriter())
+                                .build();
         }
 
         @Transactional
@@ -92,10 +112,12 @@ public class MovieService {
 
                 MoviesEntity movie = new MoviesEntity();
 
-                String posterUrl = utilityTools.uploadImageToR2(request.getPosterImg(), "poster" + request.getName(),
+                String posterUrl = utilityTools.uploadImageToR2(request.getPosterImg(), "movies",
+                                "poster" + request.getName(),
                                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
-                String bannerUrl = utilityTools.uploadImageToR2(request.getBannerImg(), "banner" + request.getName(),
+                String bannerUrl = utilityTools.uploadImageToR2(request.getBannerImg(), "movies",
+                                "banner" + request.getName(),
                                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
                 movie.setName(request.getName());
@@ -110,9 +132,11 @@ public class MovieService {
                 movie.setCastMember(request.getCastMember());
                 movie.setWriter(request.getWriter());
 
-                MovieCategoryPivotEntity movieCategoryPivot = new MovieCategoryPivotEntity();
-
                 List<MovieCategoryPivotEntity> setMovieCategoryData = categories.stream().map((category) -> {
+
+                        MovieCategoryPivotEntity movieCategoryPivot = new MovieCategoryPivotEntity();
+
+                        movieCategoryPivot.setId(null);
                         movieCategoryPivot.setMovie(movie);
                         movieCategoryPivot.setCategory(category);
 
