@@ -17,6 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -63,6 +64,13 @@ public class MovieController {
     public WebResponseDto<String> postMethodName(@Validated(OnCreate.class) @ModelAttribute RequestMovieDto request) {
 
         String movieData = movieService.createMovie(request);
+
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(movieData).build();
+    }
+    @PatchMapping("/{id}")
+    public WebResponseDto<String> updateMovieData(@PathVariable String id, @ModelAttribute RequestMovieDto request) {
+
+        String movieData = movieService.updateMovie(id, request);
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(movieData).build();
     }

@@ -1,7 +1,6 @@
 package com.bookingcinema.api.services;
 
 import java.util.List;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
@@ -146,6 +145,135 @@ public class MovieService {
                 movieCategoryPivotRepository.saveAll(setMovieCategoryData);
 
                 return "Success";
+        }
+
+        @Transactional
+        public String updateMovie(String id, RequestMovieDto request) {
+
+                MoviesEntity movie = movieRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
+
+                if (request.getAgeRatingId() != null) {
+                        AgeRatingsEntity ageRating = ageRatingRepository.findById(request.getAgeRatingId())
+                                        .orElseThrow(() -> new ResourceNotFoundException());
+
+                        movie.setAgeRating(ageRating);
+                }
+
+                if (request.getCategoriesId() != null || request.getCategoriesId().size() > 0) {
+
+                        List<String> currentCategoriesMovie = movie.getCategories().stream()
+                                        .map((category) -> category.getCategory().getId()).collect(Collectors.toList());
+
+                        List<String> newCategories = request.getCategoriesId().stream()
+                                        .filter((catId) -> !currentCategoriesMovie.contains(catId))
+                                        .collect(Collectors.toList());
+
+                        List<String> notIncludedCurrent = currentCategoriesMovie.stream()
+                                        .filter((catId) -> !request.getCategoriesId().contains(catId))
+                                        .collect(Collectors.toList());
+
+                        // save new catetories movie
+                        if (newCategories != null) {
+                                List<CategoriesEntity> validCategoriesToSave = newCategories.stream()
+                                                .map((categoryId) -> {
+                                                        CategoriesEntity categoryData = categoryRepository
+                                                                        .findById(categoryId)
+                                                                        .orElseThrow(() -> new ResourceNotFoundException());
+                                                        return categoryData;
+                                                }).collect(Collectors.toList());
+
+                                List<MovieCategoryPivotEntity> setSaveMovieCategoryData = validCategoriesToSave.stream()
+                                                .map((category) -> {
+
+                                                        MovieCategoryPivotEntity movieCategoryPivot = new MovieCategoryPivotEntity();
+
+                                                        movieCategoryPivot.setId(null);
+                                                        movieCategoryPivot.setMovie(movie);
+                                                        movieCategoryPivot.setCategory(category);
+
+                                                        return movieCategoryPivot;
+                                                }).collect(Collectors.toList());
+
+                                movieCategoryPivotRepository.saveAll(setSaveMovieCategoryData);
+
+                        }
+
+                        // delete not includ category exiting
+                        if (notIncludedCurrent != null) {
+
+                                List<CategoriesEntity> validCategoriesToDelete = notIncludedCurrent.stream()
+                                                .map((categoryId) -> {
+                                                        CategoriesEntity categoryData = categoryRepository
+                                                                        .findById(categoryId)
+                                                                        .orElseThrow(() -> new ResourceNotFoundException());
+                                                        return categoryData;
+                                                }).collect(Collectors.toList());
+
+                                List<String> validCategoriesToDeleteStr = validCategoriesToDelete.stream().map((validDelete) -> validDelete.getId()).collect(Collectors.toList());
+
+                                 List<MovieCategoryPivotEntity> movieCategoryPivotToDelete = movieCategoryPivotRepository.findAllById(validCategoriesToDeleteStr);
+
+                                 if(movieCategoryPivotToDelete != null){
+                                     movieCategoryPivotRepository.deleteAll(movieCategoryPivotToDelete);
+                             }
+
+                               
+                        }
+
+                }
+
+                if (request.getPosterImg() != null) {
+                        String posterUrl = utilityTools.uploadImageToR2(request.getPosterImg(), "movies",
+                                        "poster" + request.getName() != null ? request.getName() : movie.getName(),
+                                        ConstantValue.ALLOWED_TYPES_IMAGE);
+
+                        movie.setPosterImg(posterUrl);
+                }
+
+                if (request.getBannerImg() != null) {
+                        String bannerUrl = utilityTools.uploadImageToR2(request.getBannerImg(), "movies",
+                                        "banner" + request.getName() != null ? request.getName() : movie.getName(),
+                                        ConstantValue.ALLOWED_TYPES_IMAGE);
+
+                        movie.setBannerImg(bannerUrl);
+                }
+
+                if (request.getName() != null) {
+                        movie.setName(request.getName());
+                }
+
+                if (request.getSynopsis() != null) {
+                        movie.setSynopsis(request.getSynopsis());
+                }
+
+                if (request.getMovieRating() != null) {
+                        movie.setMovieRating(request.getMovieRating());
+
+                }
+
+                if (request.getTrailerUrl() != null) {
+                        movie.setTrailerUrl(request.getTrailerUrl());
+                }
+
+                if (request.getDuration() > 0) {
+                        movie.setDuration(request.getDuration());
+                }
+
+                if (request.getProducer() != null) {
+                        movie.setProducer(request.getProducer());
+                }
+
+                if (request.getCastMember() != null) {
+                        movie.setCastMember(request.getCastMember());
+
+                }
+
+                if (request.getWriter() != null) {
+                        movie.setWriter(request.getWriter());
+                }
+
+                return "Success";
+
         }
 
 }
