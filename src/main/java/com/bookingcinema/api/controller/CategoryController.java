@@ -17,6 +17,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -50,6 +52,13 @@ public class CategoryController {
     @PostMapping
     public WebResponseDto<String> createCategory(@RequestBody @Validated(OnCreate.class) RequestCategoryDto request) {
         String createCategoryData = categoryService.createCategory(request);
+
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(createCategoryData).build();
+    }
+
+    @PatchMapping("/{id}")
+    public WebResponseDto<String> upateCategory(@PathVariable String id, @RequestBody RequestCategoryDto request) {
+        String createCategoryData = categoryService.updateCategory(id, request);
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(createCategoryData).build();
     }

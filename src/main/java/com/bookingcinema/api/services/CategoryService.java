@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.bookingcinema.api.dto.request.RequestCategoryDto;
 import com.bookingcinema.api.dto.response.ResponseCategoryDto;
 import com.bookingcinema.api.entity.CategoriesEntity;
+import com.bookingcinema.api.exception.ResourceNotFoundException;
 import com.bookingcinema.api.repository.CategoryRepository;
 
 @Service
@@ -36,6 +37,17 @@ public class CategoryService {
     @Transactional
     public String createCategory(RequestCategoryDto request) {
         CategoriesEntity category = new CategoriesEntity();
+
+        category.setName(request.getName());
+
+        categoryRepository.save(category);
+
+        return "Success";
+    }
+
+    @Transactional
+    public String updateCategory(String id, RequestCategoryDto request) {
+        CategoriesEntity category = categoryRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
 
         category.setName(request.getName());
 

@@ -159,7 +159,7 @@ public class MovieService {
                         movie.setAgeRating(ageRating);
                 }
 
-                if (request.getCategoriesId() != null || request.getCategoriesId().size() > 0) {
+                if (request.getCategoriesId() != null) {
 
                         List<String> currentCategoriesMovie = movie.getCategories().stream()
                                         .map((category) -> category.getCategory().getId()).collect(Collectors.toList());
@@ -209,31 +209,39 @@ public class MovieService {
                                                         return categoryData;
                                                 }).collect(Collectors.toList());
 
-                                List<String> validCategoriesToDeleteStr = validCategoriesToDelete.stream().map((validDelete) -> validDelete.getId()).collect(Collectors.toList());
+                                List<MovieCategoryPivotEntity> movieCategoryPivotToDelete = movieCategoryPivotRepository
+                                                .findAllByCategoryInAndMovie(validCategoriesToDelete, movie);
 
-                                 List<MovieCategoryPivotEntity> movieCategoryPivotToDelete = movieCategoryPivotRepository.findAllById(validCategoriesToDeleteStr);
+                                if (movieCategoryPivotToDelete != null) {
+                                        movieCategoryPivotRepository.deleteAll(movieCategoryPivotToDelete);
+                                }
 
-                                 if(movieCategoryPivotToDelete != null){
-                                     movieCategoryPivotRepository.deleteAll(movieCategoryPivotToDelete);
-                             }
-
-                               
                         }
 
                 }
 
                 if (request.getPosterImg() != null) {
+
+                        String validateStr = request.getName() != null ? request.getName() : movie.getName();
+
                         String posterUrl = utilityTools.uploadImageToR2(request.getPosterImg(), "movies",
-                                        "poster" + request.getName() != null ? request.getName() : movie.getName(),
+                                        "poster" + validateStr,
                                         ConstantValue.ALLOWED_TYPES_IMAGE);
+
+                        utilityTools.deleteImageFromR2(movie.getPosterImg());
 
                         movie.setPosterImg(posterUrl);
                 }
 
                 if (request.getBannerImg() != null) {
+
+                        String validateStr = request.getName() != null ? request.getName() : movie.getName();
+
                         String bannerUrl = utilityTools.uploadImageToR2(request.getBannerImg(), "movies",
-                                        "banner" + request.getName() != null ? request.getName() : movie.getName(),
+                                        "banner" + validateStr,
                                         ConstantValue.ALLOWED_TYPES_IMAGE);
+
+                        utilityTools.deleteImageFromR2(movie.getBannerImg());
 
                         movie.setBannerImg(bannerUrl);
                 }
@@ -248,7 +256,6 @@ public class MovieService {
 
                 if (request.getMovieRating() != null) {
                         movie.setMovieRating(request.getMovieRating());
-
                 }
 
                 if (request.getTrailerUrl() != null) {
