@@ -36,6 +36,24 @@ public class StudioService {
         studioRepository.save(studio);
 
         return "Success";
+    }
+
+    @Transactional
+    public String updateStudio(String id, RequestStudioDto request) {
+
+        StudioEntity studio = studioRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
+
+        if (request.getType() != null) {
+            studio.setType(request.getType());
+        }
+
+        if (studio.getCinema() != null) {
+            studio.setCinema(studio.getCinema());
+        }
+
+        studioRepository.save(studio);
+
+        return "Success";
 
     }
 

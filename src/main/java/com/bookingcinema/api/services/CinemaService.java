@@ -12,6 +12,7 @@ import com.bookingcinema.api.dto.request.RequestCinemaDto;
 import com.bookingcinema.api.dto.response.ResponseCinemaDto;
 import com.bookingcinema.api.dto.response.ResponseStudioDto;
 import com.bookingcinema.api.entity.CinemasEntity;
+import com.bookingcinema.api.exception.ResourceNotFoundException;
 import com.bookingcinema.api.repository.CinemaRepository;
 
 @Service
@@ -52,6 +53,33 @@ public class CinemaService {
         cinemaRepository.save(cinema);
 
         return "Success";
+    }
+
+    @Transactional
+    public String updateCinema(String id, RequestCinemaDto request) {
+        CinemasEntity cinema = cinemaRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
+
+        if (request.getName() != null) {
+            cinema.setName(request.getName());
+        }
+
+        if (request.getAddress() != null) {
+            cinema.setAddress(request.getAddress());
+        }
+
+        if (request.getLatitude() != null) {
+            cinema.setLatitude(request.getLatitude());
+        }
+
+        if (request.getLongitude() != null) {
+
+            cinema.setLongitude(request.getLongitude());
+        }
+
+        cinemaRepository.save(cinema);
+
+        return "Success";
+
     }
 
 }
