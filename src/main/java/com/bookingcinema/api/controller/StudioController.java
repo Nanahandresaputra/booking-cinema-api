@@ -35,8 +35,8 @@ public class StudioController {
 
     @PatchMapping("/{id}")
     public WebResponseDto<String> updateMethodName(
-        @PathVariable String id,
-        @RequestBody RequestStudioDto request) {
+            @PathVariable String id,
+            @RequestBody RequestStudioDto request) {
 
         String studioData = studioService.updateStudio(id, request);
 
