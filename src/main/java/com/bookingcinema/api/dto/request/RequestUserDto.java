@@ -29,4 +29,6 @@ public class RequestUserDto {
     @NotNull(groups = OnCreate.class)
     @NotBlank
     private String password;
+
+    private Boolean isActive;
 }

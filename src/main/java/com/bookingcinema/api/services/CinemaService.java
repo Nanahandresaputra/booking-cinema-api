@@ -37,6 +37,7 @@ public class CinemaService {
                         .build()).collect(Collectors.toList()))
                 .latitude(cinema.getLatitude())
                 .longitude(cinema.getLongitude())
+                .isActive(cinema.getIsActive())
                 .build()).collect(Collectors.toList());
     }
 
@@ -49,6 +50,7 @@ public class CinemaService {
         cinema.setAddress(request.getAddress());
         cinema.setLatitude(request.getLatitude());
         cinema.setLongitude(request.getLongitude());
+        cinema.setIsActive(request.getIsActive());
 
         cinemaRepository.save(cinema);
 
@@ -74,6 +76,10 @@ public class CinemaService {
         if (request.getLongitude() != null) {
 
             cinema.setLongitude(request.getLongitude());
+        }
+
+        if (request.getIsActive() != null) {
+            cinema.setIsActive(request.getIsActive());
         }
 
         cinemaRepository.save(cinema);

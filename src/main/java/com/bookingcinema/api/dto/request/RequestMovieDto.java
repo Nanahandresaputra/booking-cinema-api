@@ -7,7 +7,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
-import jakarta.validation.constraints.NegativeOrZero;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -63,5 +62,7 @@ public class RequestMovieDto {
     @NotNull(groups = OnCreate.class)
     @NotEmpty(groups = OnCreate.class)
     private List<String> categoriesId;
+
+    private Boolean isActive;
 
 }

@@ -47,6 +47,9 @@ public class CinemasEntity {
     @OneToMany(mappedBy = "cinema")
     private List<StudioEntity> studios;
 
+    @Column(name = "is_active", nullable = false, columnDefinition = "boolean default true")
+    private Boolean isActive;
+
     @Column(name = "created_at", updatable = false)
     @CreationTimestamp
     private OffsetDateTime createdAt;

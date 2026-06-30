@@ -17,4 +17,6 @@ public class RequestCategoryDto {
     @NotNull(groups = OnCreate.class)
     @NotBlank(groups = OnCreate.class)
     private String name;
+
+    private Boolean isActive;
 }

@@ -20,5 +20,7 @@ public class RequestCinemaDto {
 
     private String longitude;
     
-    private String latitude;    
+    private String latitude;  
+    
+    private Boolean isActive;
 }

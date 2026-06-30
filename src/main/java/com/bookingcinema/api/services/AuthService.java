@@ -62,6 +62,7 @@ public class AuthService {
                 user.setEmail(request.getEmail());
                 user.setPassword(pwEncoder.encode(decodePw));
                 user.setRole("customer");
+                user.setIsActive(request.getIsActive());
 
                 userRepository.save(user);
 

@@ -18,4 +18,6 @@ public class ResponseCinemaDto {
     private List<ResponseStudioDto> studios;
     private String latitude;
     private String longitude;
+    private Boolean isActive;
+
 }

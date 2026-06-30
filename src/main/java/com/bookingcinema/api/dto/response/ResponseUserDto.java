@@ -14,4 +14,6 @@ public class ResponseUserDto {
     private String name;
     private String email;
     private String role;
+    private Boolean isActive;
+
 }

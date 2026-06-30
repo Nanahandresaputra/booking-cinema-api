@@ -29,6 +29,7 @@ public class CategoryService {
         List<ResponseCategoryDto> categoriesData = categories.stream().map(category -> ResponseCategoryDto.builder()
                 .id(category.getId())
                 .name(category.getName())
+                .isActive(category.getIsActive())
                 .build()).collect(Collectors.toList());
 
         return categoriesData;
@@ -40,6 +41,8 @@ public class CategoryService {
 
         category.setName(request.getName());
 
+        category.setIsActive(request.getIsActive());
+
         categoryRepository.save(category);
 
         return "Success";
@@ -49,7 +52,15 @@ public class CategoryService {
     public String updateCategory(String id, RequestCategoryDto request) {
         CategoriesEntity category = categoryRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
 
-        category.setName(request.getName());
+        if(request.getName() != null){
+            category.setName(request.getName());
+        }
+
+        if(request.getIsActive() != null){
+             category.setIsActive(request.getIsActive());
+        }
+
+       
 
         categoryRepository.save(category);
 

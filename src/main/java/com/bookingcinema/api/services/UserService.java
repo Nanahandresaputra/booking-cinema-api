@@ -40,7 +40,9 @@ public class UserService implements UserDetailsService {
                 .stream().map(user -> ResponseUserDto.builder()
                         .id(user.getId())
                         .name(user.getName())
-                        .email(user.getEmail()).role(user.getRole()).build())
+                        .email(user.getEmail()).role(user.getRole())
+                        .isActive(user.getIsActive())
+                        .build())
                 .collect(Collectors.<ResponseUserDto>toList());
     }
 
@@ -68,6 +70,7 @@ public class UserService implements UserDetailsService {
         user.setEmail(request.getEmail());
         user.setPassword(pwEncoder.encode(decodePw));
         user.setRole("admin");
+        user.setIsActive(request.getIsActive());
 
         userRepository.save(user);
 

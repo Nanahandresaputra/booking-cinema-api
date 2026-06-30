@@ -63,6 +63,7 @@ public class MovieService {
                                                 .build())
                                 .movieRating(movie.getMovieRating())
                                 .posterImg(movie.getPosterImg())
+                                .isActive(movie.getIsActive())
                                 .build()).collect(Collectors.toList());
         }
 
@@ -130,6 +131,7 @@ public class MovieService {
                 movie.setProducer(request.getProducer());
                 movie.setCastMember(request.getCastMember());
                 movie.setWriter(request.getWriter());
+                movie.setIsActive(request.getIsActive());
 
                 List<MovieCategoryPivotEntity> setMovieCategoryData = categories.stream().map((category) -> {
 
@@ -277,6 +279,10 @@ public class MovieService {
 
                 if (request.getWriter() != null) {
                         movie.setWriter(request.getWriter());
+                }
+
+                if (request.getIsActive() != null) {
+                        movie.setIsActive(request.getIsActive());
                 }
 
                 return "Success";

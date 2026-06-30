@@ -20,6 +20,7 @@ public class ResponseMovieDto {
     private String synopsis;
     private List<ResponseCategoryDto> categories;
     private ResponseAgeRatingDto ageRating;
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
     private double movieRating;
     private String posterImg;
     private String bannerImg;
@@ -29,4 +30,6 @@ public class ResponseMovieDto {
     private String producer;
     private String castMember;
     private String writer;
+    private Boolean isActive;
+
 }

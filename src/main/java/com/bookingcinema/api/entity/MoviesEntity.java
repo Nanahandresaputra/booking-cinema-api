@@ -3,7 +3,6 @@ package com.bookingcinema.api.entity;
 import java.time.OffsetDateTime;
 import java.util.List;
 
-import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -43,8 +42,7 @@ public class MoviesEntity {
     @JoinColumn(name = "age_ratings_id")
     private AgeRatingsEntity ageRating;
 
-    @Column(name = "movie_rating", columnDefinition = "DOUBLE PRECISION")
-    @ColumnDefault("0")
+    @Column(name = "movie_rating", columnDefinition = "DOUBLE PRECISION DEFAULT 0")
     private Double movieRating;
 
     @Column(name = "poster_img", length = 500)
@@ -56,7 +54,7 @@ public class MoviesEntity {
     @Column(name = "trailer_url", length = 500)
     private String trailerUrl;
 
-    @ColumnDefault("0")
+    @Column(columnDefinition = "INTEGER DEFAULT 0")
     private int duration;
 
     @Column(length = 500)
@@ -70,6 +68,9 @@ public class MoviesEntity {
 
     @OneToMany(mappedBy = "movie")
     private List<MovieCategoryPivotEntity> categories;
+
+    @Column(name = "is_active", nullable = false, columnDefinition = "boolean default true")
+    private Boolean isActive;
 
     @Column(name = "created_at", updatable = false)
     @CreationTimestamp
