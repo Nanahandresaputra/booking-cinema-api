@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Configuration;
 
 import com.bookingcinema.api.dto.external.CloudfareR2PropertiesDto;
 
-import lombok.RequiredArgsConstructor;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.http.apache.ApacheHttpClient;

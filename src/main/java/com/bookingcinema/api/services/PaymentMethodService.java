@@ -1,7 +1,6 @@
 package com.bookingcinema.api.services;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -31,7 +30,7 @@ public class PaymentMethodService {
                 .code(payment.getCode())
                 .name(payment.getName())
                 .isActive(payment.getIsActive())
-                .build()).collect(Collectors.toList());
+                .build()).toList();
     }
 
     @Transactional
@@ -50,7 +49,7 @@ public class PaymentMethodService {
     @Transactional
     public String updatePaymentMethod(String id, RequestPaymentMethodDto request) {
         PaymentMethodEntity paymentMethod = paymentMethodRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException());
+                .orElseThrow(ResourceNotFoundException::new);
 
         if (request.getCode() != null) {
             paymentMethod.setCode(request.getCode());

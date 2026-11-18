@@ -68,7 +68,7 @@ public class UtilityTools {
 
             // upload to r2
             DateTimeFormatter formatDate = new DateTimeFormatterBuilder()
-                    .append(DateTimeFormatter.ofPattern("YYYYMMDDHHmmss"))
+                    .append(DateTimeFormatter.ofPattern("yyyyMMDDHHmmss"))
                     .parseDefaulting(ChronoField.HOUR_OF_DAY, 0)
                     .toFormatter();
 

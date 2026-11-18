@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 @Component
 public class CustomAccessDeniedHandler implements AccessDeniedHandler {
     
-    private HandlerExceptionResolver resolver;
+    private final HandlerExceptionResolver resolver;
 
     public CustomAccessDeniedHandler(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) {
         this.resolver = resolver;
@@ -27,13 +27,10 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
 
 // @Component
 // public class CustomAccessDeniedHandler implements AccessDeniedHandler {
-    
-//     private HandlerExceptionResolver resolver;
-
+//     private final HandlerExceptionResolver resolver;
 //     public CustomAccessDeniedHandler(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) {
 //         this.resolver = resolver;
 //     }
-
 //     @Override
 //     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) {
 //         resolver.resolveException(request, response, null, accessDeniedException);

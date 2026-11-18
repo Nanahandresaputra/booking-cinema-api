@@ -25,8 +25,8 @@ import com.bookingcinema.api.services.AgeRatingService;
 @RequestMapping("/age-rating")
 public class AgeRatingController {
 
-    private AgeRatingService ageRatingService;
-    private AgeRatingRepository ageRatingRepository;
+    private final AgeRatingService ageRatingService;
+    private final AgeRatingRepository ageRatingRepository;
 
     public AgeRatingController(AgeRatingService ageRatingService, AgeRatingRepository ageRatingRepository
 

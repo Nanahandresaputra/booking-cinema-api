@@ -22,9 +22,9 @@ import jakarta.servlet.http.HttpServletResponse;
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
 
-    private UserService userService;
+    private final UserService userService;
 
-    private JwtService jwtService;
+    private final JwtService jwtService;
 
     JwtAuthFilter(@Lazy UserService userService, JwtService jwtService,
             @Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) {

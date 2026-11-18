@@ -24,9 +24,9 @@ import com.bookingcinema.api.filter.JwtAuthFilter;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private JwtAuthFilter jwtAuthFilter;
+    private final JwtAuthFilter jwtAuthFilter;
 
-    private UserDetailsService userDetailsService;
+    private final UserDetailsService userDetailsService;
 
     private final CustomAuthenticationEntryPoint authenticationEntryPoint;
 

@@ -207,9 +207,9 @@ public class MovieService {
                                                 .map((categoryId) -> {
                                                         CategoriesEntity categoryData = categoryRepository
                                                                         .findById(categoryId)
-                                                                        .orElseThrow(() -> new ResourceNotFoundException());
+                                                                        .orElseThrow(ResourceNotFoundException::new);
                                                         return categoryData;
-                                                }).collect(Collectors.toList());
+                                                }).toList();
 
                                 List<MovieCategoryPivotEntity> movieCategoryPivotToDelete = movieCategoryPivotRepository
                                                 .findAllByCategoryInAndMovie(validCategoriesToDelete, movie);
