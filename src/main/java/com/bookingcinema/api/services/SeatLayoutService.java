@@ -41,7 +41,7 @@ public class SeatLayoutService {
         StudioEntity studioData = studioRepository.findById(request.getStudioId())
                 .orElseThrow(ResourceNotFoundException::new);
 
-        List<SeatLayoutEntity> seatLayoutEntityCreate = request.getSeats().stream().map((seat) -> {
+        List<SeatLayoutEntity> seatLayoutEntityCreate = request.getSeats().stream().map(seat -> {
 
             SeatLayoutEntity seatLayoutEntity = new SeatLayoutEntity();
 

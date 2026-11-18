@@ -1,7 +1,6 @@
 package com.bookingcinema.api.services;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -31,7 +30,7 @@ public class MovieService {
 
         private final AgeRatingRepository ageRatingRepository;
 
-        private final CategoryRepository categoryRepository;;
+        private final CategoryRepository categoryRepository;
 
         private final MovieCategoryPivotRepository movieCategoryPivotRepository;
 
@@ -52,7 +51,7 @@ public class MovieService {
 
                 Page<MoviesEntity> movieDatas = movieRepository.findAll(pageable);
 
-                return movieDatas.stream().map((movie) -> ResponseMovieDto.builder()
+                return movieDatas.stream().map(movie -> ResponseMovieDto.builder()
                                 .id(movie.getId())
                                 .name(movie.getName())
                                 .ageRating(ResponseAgeRatingDto.builder()
@@ -64,23 +63,23 @@ public class MovieService {
                                 .movieRating(movie.getMovieRating())
                                 .posterImg(movie.getPosterImg())
                                 .isActive(movie.getIsActive())
-                                .build()).collect(Collectors.toList());
+                                .build()).toList();
         }
 
         public ResponseMovieDto getMovieDetail(String id) {
 
                 MoviesEntity movieData = movieRepository.findById(id)
-                                .orElseThrow(() -> new ResourceNotFoundException());
+                                .orElseThrow(ResourceNotFoundException::new);
 
                 return ResponseMovieDto.builder()
                                 .id(movieData.getId())
                                 .name(movieData.getName())
                                 .synopsis(movieData.getSynopsis())
                                 .categories(movieData.getCategories().stream()
-                                                .map((category) -> ResponseCategoryDto.builder()
+                                                .map(category -> ResponseCategoryDto.builder()
                                                                 .id(category.getCategory().getId())
                                                                 .name(category.getCategory().getName()).build())
-                                                .collect(Collectors.toList()))
+                                                .toList())
                                 .ageRating(ResponseAgeRatingDto.builder()
                                                 .id(movieData.getAgeRating().getId())
                                                 .name(movieData.getAgeRating().getName())
@@ -102,13 +101,12 @@ public class MovieService {
         public String createMovie(RequestMovieDto request) {
 
                 AgeRatingsEntity ageRating = ageRatingRepository.findById(request.getAgeRatingId())
-                                .orElseThrow(() -> new ResourceNotFoundException());
+                                .orElseThrow(ResourceNotFoundException::new);
 
-                List<CategoriesEntity> categories = request.getCategoriesId().stream().map((categoryId) -> {
-                        CategoriesEntity categoryData = categoryRepository.findById(categoryId)
-                                        .orElseThrow(() -> new ResourceNotFoundException());
-                        return categoryData;
-                }).collect(Collectors.toList());
+                List<CategoriesEntity> categories = request.getCategoriesId().stream().map(categoryId -> {
+                        return categoryRepository.findById(categoryId)
+                        .orElseThrow(ResourceNotFoundException::new);
+                }).toList();
 
                 MoviesEntity movie = new MoviesEntity();
 
@@ -133,7 +131,7 @@ public class MovieService {
                 movie.setWriter(request.getWriter());
                 movie.setIsActive(request.getIsActive());
 
-                List<MovieCategoryPivotEntity> setMovieCategoryData = categories.stream().map((category) -> {
+                List<MovieCategoryPivotEntity> setMovieCategoryData = categories.stream().map(category -> {
 
                         MovieCategoryPivotEntity movieCategoryPivot = new MovieCategoryPivotEntity();
 
@@ -142,7 +140,7 @@ public class MovieService {
                         movieCategoryPivot.setCategory(category);
 
                         return movieCategoryPivot;
-                }).collect(Collectors.toList());
+                }).toList();
 
                 movieCategoryPivotRepository.saveAll(setMovieCategoryData);
 
@@ -152,11 +150,11 @@ public class MovieService {
         @Transactional
         public String updateMovie(String id, RequestMovieDto request) {
 
-                MoviesEntity movie = movieRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
+                MoviesEntity movie = movieRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
 
                 if (request.getAgeRatingId() != null) {
                         AgeRatingsEntity ageRating = ageRatingRepository.findById(request.getAgeRatingId())
-                                        .orElseThrow(() -> new ResourceNotFoundException());
+                                        .orElseThrow(ResourceNotFoundException::new);
 
                         movie.setAgeRating(ageRating);
                 }
@@ -164,28 +162,27 @@ public class MovieService {
                 if (request.getCategoriesId() != null) {
 
                         List<String> currentCategoriesMovie = movie.getCategories().stream()
-                                        .map((category) -> category.getCategory().getId()).collect(Collectors.toList());
+                                        .map(category -> category.getCategory().getId()).toList();
 
                         List<String> newCategories = request.getCategoriesId().stream()
-                                        .filter((catId) -> !currentCategoriesMovie.contains(catId))
-                                        .collect(Collectors.toList());
+                                        .filter(catId -> !currentCategoriesMovie.contains(catId))
+                                        .toList();
 
                         List<String> notIncludedCurrent = currentCategoriesMovie.stream()
-                                        .filter((catId) -> !request.getCategoriesId().contains(catId))
-                                        .collect(Collectors.toList());
+                                        .filter(catId -> !request.getCategoriesId().contains(catId))
+                                        .toList();
 
                         // save new catetories movie
                         if (newCategories != null) {
                                 List<CategoriesEntity> validCategoriesToSave = newCategories.stream()
-                                                .map((categoryId) -> {
-                                                        CategoriesEntity categoryData = categoryRepository
+                                                .map(categoryId -> {
+                                                       return  categoryRepository
                                                                         .findById(categoryId)
-                                                                        .orElseThrow(() -> new ResourceNotFoundException());
-                                                        return categoryData;
-                                                }).collect(Collectors.toList());
+                                                                        .orElseThrow(ResourceNotFoundException::new);
+                                                }).toList();
 
                                 List<MovieCategoryPivotEntity> setSaveMovieCategoryData = validCategoriesToSave.stream()
-                                                .map((category) -> {
+                                                .map(category -> {
 
                                                         MovieCategoryPivotEntity movieCategoryPivot = new MovieCategoryPivotEntity();
 
@@ -194,7 +191,7 @@ public class MovieService {
                                                         movieCategoryPivot.setCategory(category);
 
                                                         return movieCategoryPivot;
-                                                }).collect(Collectors.toList());
+                                                }).toList();
 
                                 movieCategoryPivotRepository.saveAll(setSaveMovieCategoryData);
 
@@ -204,11 +201,10 @@ public class MovieService {
                         if (notIncludedCurrent != null) {
 
                                 List<CategoriesEntity> validCategoriesToDelete = notIncludedCurrent.stream()
-                                                .map((categoryId) -> {
-                                                        CategoriesEntity categoryData = categoryRepository
+                                                .map(categoryId -> {
+                                                        return  categoryRepository
                                                                         .findById(categoryId)
                                                                         .orElseThrow(ResourceNotFoundException::new);
-                                                        return categoryData;
                                                 }).toList();
 
                                 List<MovieCategoryPivotEntity> movieCategoryPivotToDelete = movieCategoryPivotRepository

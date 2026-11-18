@@ -1,8 +1,6 @@
 package com.bookingcinema.api.exception;
 
 import java.nio.charset.StandardCharsets;
-import java.nio.file.AccessDeniedException;
-
 import javax.naming.AuthenticationException;
 
 import org.hibernate.exception.ConstraintViolationException;

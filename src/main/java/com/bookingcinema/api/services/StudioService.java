@@ -26,7 +26,7 @@ public class StudioService {
     public String createStudio(RequestStudioDto request) {
 
         CinemasEntity cinemaData = cinemaRepository.findById(request.getCinemaId())
-                .orElseThrow(() -> new ResourceNotFoundException());
+                .orElseThrow(ResourceNotFoundException::new);
 
         StudioEntity studio = new StudioEntity();
 
@@ -41,7 +41,7 @@ public class StudioService {
     @Transactional
     public String updateStudio(String id, RequestStudioDto request) {
 
-        StudioEntity studio = studioRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
+        StudioEntity studio = studioRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
 
         if (request.getType() != null) {
             studio.setType(request.getType());

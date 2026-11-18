@@ -55,9 +55,6 @@ public class AuthController {
     @GetMapping("/check-auth")
     public ResponseEntity<?> checkAuth() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        System.out.println("USER LOGIN: " + auth.getName());
-        System.out.println("AUTHORITIES KAMU: " + auth.getAuthorities());
         return ResponseEntity.ok(auth.getAuthorities());
     }
-
 }
