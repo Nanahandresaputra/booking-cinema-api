@@ -2,8 +2,10 @@ package com.bookingcinema.api.utils;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
@@ -26,13 +28,13 @@ import software.amazon.awssdk.services.s3.model.S3Exception;
 import java.awt.image.BufferedImage;
 
 @Component
-public class UtilityTools {
+public class R2StorageTools {
 
     private final Tika tika;
     private final S3Client s3Client;
     private final CloudfareR2PropertiesDto cloudfareR2Properties;
 
-    public UtilityTools(Tika tika, S3Client s3Client, CloudfareR2PropertiesDto cloudfareR2Properties) {
+    public R2StorageTools(Tika tika, S3Client s3Client, CloudfareR2PropertiesDto cloudfareR2Properties) {
         this.tika = tika;
         this.s3Client = s3Client;
         this.cloudfareR2Properties = cloudfareR2Properties;
@@ -72,9 +74,9 @@ public class UtilityTools {
                     .parseDefaulting(ChronoField.HOUR_OF_DAY, 0)
                     .toFormatter();
 
-            String strDate = LocalDateTime.now().format(formatDate);
+            String strDate = LocalDateTime.now(ZoneId.systemDefault()).format(formatDate);
 
-            String filename = folderTarget + "/" + name.toLowerCase().replaceAll(" ", "") + strDate + ".webp";
+            String filename = folderTarget + File.separator + name.toLowerCase().replace(" ", "") + strDate + ".webp";
 
             PutObjectRequest putObjectRequest = PutObjectRequest.builder()
                     .bucket(cloudfareR2Properties.getBucketName())

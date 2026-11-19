@@ -1,7 +1,8 @@
 package com.bookingcinema.api.dto.response;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.util.List;
+
+import com.bookingcinema.api.dto.response.ResponseMovieScheduleType.DetailMovieSchedule;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,11 +14,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class ResponseMovieScheduleDto {
-    private String id;
-    private LocalTime timeSchedule;
-    private LocalDate dateSchedule;
     private ResponseMovieDto movie;
-    private ResponseCinemaDto cinema;
-    private ResponseStudioDto studio;
-    private int price;
+    private List<DetailMovieSchedule> movieSchedule;
 }

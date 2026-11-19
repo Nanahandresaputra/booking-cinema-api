@@ -43,19 +43,18 @@ public class UserService implements UserDetailsService {
                         .email(user.getEmail()).role(user.getRole())
                         .isActive(user.getIsActive())
                         .build())
-                .collect(Collectors.<ResponseUserDto>toList());
+                .toList();
     }
 
     @Override
     public UserDetails loadUserByUsername(String email) {
         UserEntity user = userRepository.findByEmail(email).orElseThrow((() -> new ResourceNotFoundException()));
 
-        UserDetails userDetails = User.withUsername(user.getEmail())
+        return User.withUsername(user.getEmail())
                 .password(user.getPassword())
                 .roles(user.getRole())
                 .build();
 
-        return userDetails;
     }
 
     @Transactional

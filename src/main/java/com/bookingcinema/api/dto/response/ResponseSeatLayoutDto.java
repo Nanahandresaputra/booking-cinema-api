@@ -12,6 +12,6 @@ import lombok.NoArgsConstructor;
 public class ResponseSeatLayoutDto {
     private String id;
     private String numberSeat;
-    private int rowIndex;
+    private Integer rowIndex;
     private String display;
 }

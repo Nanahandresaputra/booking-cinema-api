@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.bookingcinema.api.dto.request.ReequestSeatLayoutBulkDto;
+import com.bookingcinema.api.dto.request.RequestSeatLayoutDto;
 import com.bookingcinema.api.dto.response.ResponseSeatLayoutDto;
 import com.bookingcinema.api.entity.SeatLayoutEntity;
 import com.bookingcinema.api.entity.StudioEntity;
@@ -55,6 +56,28 @@ public class SeatLayoutService {
         }).toList();
 
         seatLayoutRepository.saveAll(seatLayoutEntityCreate);
+
+        return "Success";
+    }
+
+    @Transactional
+    public String updateSeatLayout(String id, RequestSeatLayoutDto request) {
+        SeatLayoutEntity seatLayoutEntity = seatLayoutRepository.findById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+
+        if (request.getNumberSeat() != null) {
+            seatLayoutEntity.setNumberSeat(request.getNumberSeat());
+        }
+
+        if (request.getRowIndex() != null) {
+            seatLayoutEntity.setRowIndex(request.getRowIndex());
+        }
+
+        if (request.getDisplay() != null) {
+            seatLayoutEntity.setDisplay(request.getDisplay());
+        }
+
+        seatLayoutRepository.save(seatLayoutEntity);
 
         return "Success";
     }

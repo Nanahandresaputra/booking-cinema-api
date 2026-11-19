@@ -50,7 +50,7 @@ public class MovieSchedulesEntity {
 
     @Column(nullable = false)
     @ColumnDefault("0")
-    private int price;
+    private Integer price;
 
     @Column(name = "created_at", updatable = false)
     @CreationTimestamp

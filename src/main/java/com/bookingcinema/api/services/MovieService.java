@@ -21,7 +21,7 @@ import com.bookingcinema.api.repository.AgeRatingRepository;
 import com.bookingcinema.api.repository.CategoryRepository;
 import com.bookingcinema.api.repository.MovieCategoryPivotRepository;
 import com.bookingcinema.api.repository.MovieRepository;
-import com.bookingcinema.api.utils.UtilityTools;
+import com.bookingcinema.api.utils.R2StorageTools;
 
 @Service
 public class MovieService {
@@ -34,17 +34,17 @@ public class MovieService {
 
         private final MovieCategoryPivotRepository movieCategoryPivotRepository;
 
-        private final UtilityTools utilityTools;
+        private final R2StorageTools r2StorageTools;
 
         public MovieService(MovieRepository movieRepository, AgeRatingRepository ageRatingRepository,
                         CategoryRepository categoryRepository,
                         MovieCategoryPivotRepository movieCategoryPivotRepository,
-                        UtilityTools utilityTools) {
+                        R2StorageTools r2StorageTools) {
                 this.movieRepository = movieRepository;
                 this.ageRatingRepository = ageRatingRepository;
                 this.categoryRepository = categoryRepository;
                 this.movieCategoryPivotRepository = movieCategoryPivotRepository;
-                this.utilityTools = utilityTools;
+                this.r2StorageTools = r2StorageTools;
         }
 
         public List<ResponseMovieDto> getMovies(Pageable pageable) {
@@ -110,11 +110,11 @@ public class MovieService {
 
                 MoviesEntity movie = new MoviesEntity();
 
-                String posterUrl = utilityTools.uploadImageToR2(request.getPosterImg(), "movies",
+                String posterUrl = r2StorageTools.uploadImageToR2(request.getPosterImg(), ConstantValue.MOVIE_FOLDER_LABEL,
                                 "poster" + request.getName(),
                                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
-                String bannerUrl = utilityTools.uploadImageToR2(request.getBannerImg(), "movies",
+                String bannerUrl = r2StorageTools.uploadImageToR2(request.getBannerImg(), ConstantValue.MOVIE_FOLDER_LABEL,
                                 "banner" + request.getName(),
                                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
@@ -151,6 +151,8 @@ public class MovieService {
         public String updateMovie(String id, RequestMovieDto request) {
 
                 MoviesEntity movie = movieRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
+
+                 String validateStr = request.getName() != null ? request.getName() : movie.getName();
 
                 if (request.getAgeRatingId() != null) {
                         AgeRatingsEntity ageRating = ageRatingRepository.findById(request.getAgeRatingId())
@@ -220,26 +222,24 @@ public class MovieService {
 
                 if (request.getPosterImg() != null) {
 
-                        String validateStr = request.getName() != null ? request.getName() : movie.getName();
+                       
 
-                        String posterUrl = utilityTools.uploadImageToR2(request.getPosterImg(), "movies",
+                        String posterUrl = r2StorageTools.uploadImageToR2(request.getPosterImg(), ConstantValue.MOVIE_FOLDER_LABEL,
                                         "poster" + validateStr,
                                         ConstantValue.ALLOWED_TYPES_IMAGE);
 
-                        utilityTools.deleteImageFromR2(movie.getPosterImg());
+                        r2StorageTools.deleteImageFromR2(movie.getPosterImg());
 
                         movie.setPosterImg(posterUrl);
                 }
 
                 if (request.getBannerImg() != null) {
 
-                        String validateStr = request.getName() != null ? request.getName() : movie.getName();
-
-                        String bannerUrl = utilityTools.uploadImageToR2(request.getBannerImg(), "movies",
+                        String bannerUrl = r2StorageTools.uploadImageToR2(request.getBannerImg(), ConstantValue.MOVIE_FOLDER_LABEL,
                                         "banner" + validateStr,
                                         ConstantValue.ALLOWED_TYPES_IMAGE);
 
-                        utilityTools.deleteImageFromR2(movie.getBannerImg());
+                        r2StorageTools.deleteImageFromR2(movie.getBannerImg());
 
                         movie.setBannerImg(bannerUrl);
                 }

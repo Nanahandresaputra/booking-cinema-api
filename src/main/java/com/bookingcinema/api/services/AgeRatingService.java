@@ -1,7 +1,6 @@
 package com.bookingcinema.api.services;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -14,35 +13,35 @@ import com.bookingcinema.api.dto.response.ResponseAgeRatingDto;
 import com.bookingcinema.api.entity.AgeRatingsEntity;
 import com.bookingcinema.api.exception.ResourceNotFoundException;
 import com.bookingcinema.api.repository.AgeRatingRepository;
-import com.bookingcinema.api.utils.UtilityTools;
+import com.bookingcinema.api.utils.R2StorageTools;
 
 @Service
 public class AgeRatingService {
 
     private final AgeRatingRepository ageRatingRepository;
-    private final UtilityTools utilityTools;
+    private final R2StorageTools r2StorageTools;
 
-    public AgeRatingService(AgeRatingRepository ageRatingRepository, UtilityTools utilityTools) {
+    public AgeRatingService(AgeRatingRepository ageRatingRepository, R2StorageTools r2StorageTools) {
         this.ageRatingRepository = ageRatingRepository;
-        this.utilityTools = utilityTools;
+        this.r2StorageTools = r2StorageTools;
     }
 
     public List<ResponseAgeRatingDto> getAgeRatings(Pageable pageable) {
         Page<AgeRatingsEntity> ageRatingsData = ageRatingRepository.findAll(pageable);
 
-        return ageRatingsData.stream().map((ageRating) -> ResponseAgeRatingDto.builder()
+        return ageRatingsData.stream().map(ageRating -> ResponseAgeRatingDto.builder()
                 .id(ageRating.getId())
                 .name(ageRating.getName())
                 .code(ageRating.getCode())
                 .logoImg(ageRating.getLogoImg())
                 .build())
-        .collect(Collectors.<ResponseAgeRatingDto>toList());
+        .toList();
     }
 
     @Transactional
     public String createAgeRating(RequestAgeRatingDto request) {
 
-        String uploadedImg = utilityTools.uploadImageToR2(request.getLogo(), "age_ratings", request.getName(),
+        String uploadedImg = r2StorageTools.uploadImageToR2(request.getLogo(), "age_ratings", request.getName(),
                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
         AgeRatingsEntity ageRating = new AgeRatingsEntity();
@@ -60,7 +59,7 @@ public class AgeRatingService {
     public String updateAgeRating(String id, RequestAgeRatingDto request) {
 
         AgeRatingsEntity exitingAgeRating = ageRatingRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException());
+                .orElseThrow(ResourceNotFoundException::new);
 
         if (request.getName() != null) {
             exitingAgeRating.setName(request.getName());
@@ -72,10 +71,10 @@ public class AgeRatingService {
 
         if (request.getLogo() != null) {
 
-            String uploadedImg = utilityTools.uploadImageToR2(request.getLogo(), "movie", request.getName(),
+            String uploadedImg = r2StorageTools.uploadImageToR2(request.getLogo(), "movie", request.getName(),
                     ConstantValue.ALLOWED_TYPES_IMAGE);
 
-            utilityTools.deleteImageFromR2(exitingAgeRating.getLogoImg());
+            r2StorageTools.deleteImageFromR2(exitingAgeRating.getLogoImg());
 
             exitingAgeRating.setLogoImg(uploadedImg);
         }

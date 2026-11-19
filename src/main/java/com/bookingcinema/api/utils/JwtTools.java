@@ -1,4 +1,4 @@
-package com.bookingcinema.api.services;
+package com.bookingcinema.api.utils;
 
 import java.security.Key;
 import java.util.Date;
@@ -17,7 +17,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 @Component
-public class JwtService {
+public class JwtTools {
 
     @Value("${jwt.token.secret}")
     public String secretKey;
@@ -25,8 +25,10 @@ public class JwtService {
     @Value("${jwt.token.expires}")
     public int expireMinute;
 
-    public String generateToken(String username) {
+    public String generateToken(String username, String name, String userId) {
         Map<String, Object> claims = new HashMap<>();
+        claims.put("id", userId);
+        claims.put("name", name);
         return createToken(claims, username);
 
     }
@@ -87,5 +89,6 @@ public class JwtService {
 
         return (isUsernameMatch && !isTokenExpired(token));
     }
+
 
 }

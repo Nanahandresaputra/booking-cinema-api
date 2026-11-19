@@ -35,7 +35,7 @@ public class SeatLayoutEntity {
     private String numberSeat;
 
     @Column(name = "row_index", nullable = false)
-    private int rowIndex;
+    private Integer rowIndex;
 
     @Column(length = 10, nullable = false)
     private String display;

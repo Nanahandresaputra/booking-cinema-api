@@ -42,12 +42,10 @@ public class AuthService {
                                 new UsernamePasswordAuthenticationToken(request.getEmail(), decodePw));
 
                 UserEntity user = userRepository.findByEmail(request.getEmail())
-                                .orElseThrow((() -> new ResourceNotFoundException()));
+                                .orElseThrow(ResourceNotFoundException::new);
 
-                ResponseUserDto userData = ResponseUserDto.builder().id(user.getId()).email(user.getEmail())
+                return ResponseUserDto.builder().id(user.getId()).email(user.getEmail())
                                 .name(user.getName()).role(user.getRole()).build();
-
-                return userData;
         }
 
         @Transactional

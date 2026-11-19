@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
-import com.bookingcinema.api.services.JwtService;
 import com.bookingcinema.api.services.UserService;
+import com.bookingcinema.api.utils.JwtTools;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -24,12 +24,12 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final UserService userService;
 
-    private final JwtService jwtService;
+    private final JwtTools jwtTools;
 
-    JwtAuthFilter(@Lazy UserService userService, JwtService jwtService,
+    JwtAuthFilter(@Lazy UserService userService, JwtTools jwtTools,
             @Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) {
         this.userService = userService;
-        this.jwtService = jwtService;
+        this.jwtTools = jwtTools;
     }
 
     @Override
@@ -43,13 +43,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         try {
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 token = authHeader.substring(7);
-                username = jwtService.extractUsername(token);
+                username = jwtTools.extractUsername(token);
             }
 
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = userService.loadUserByUsername(username);
 
-                if (userDetails != null && jwtService.validateToken(token, userDetails)) {
+                if (userDetails != null && jwtTools.validateToken(token, userDetails)) {
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                             userDetails,
                             null,

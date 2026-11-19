@@ -7,7 +7,7 @@ import com.bookingcinema.api.dto.request.RequestLoginDto;
 import com.bookingcinema.api.dto.request.RequestUserDto;
 import com.bookingcinema.api.dto.response.ResponseUserDto;
 import com.bookingcinema.api.services.AuthService;
-import com.bookingcinema.api.services.JwtService;
+import com.bookingcinema.api.utils.JwtTools;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,11 +26,11 @@ public class AuthController {
 
     private final AuthService authService;
 
-    private final JwtService jwtService;
+    private final JwtTools jwtTools;
 
-    public AuthController(AuthService authService, JwtService jwtService) {
+    public AuthController(AuthService authService, JwtTools jwtTools) {
         this.authService = authService;
-        this.jwtService = jwtService;
+        this.jwtTools = jwtTools;
     }
 
     @PostMapping("/login")
@@ -38,7 +38,7 @@ public class AuthController {
 
         ResponseUserDto authenticatedUser = authService.login(request);
 
-        String jwtToken = jwtService.generateToken(authenticatedUser.getEmail());
+        String jwtToken = jwtTools.generateToken(authenticatedUser.getEmail(), authenticatedUser.getName(), authenticatedUser.getId());
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message("Success").token(jwtToken)
                 .build();

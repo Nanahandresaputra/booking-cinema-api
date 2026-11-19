@@ -19,7 +19,7 @@ public class RequestSeatLayoutDto {
 
     @NotNull(groups = OnCreate.class)
     @NotEmpty(groups = OnCreate.class)
-    private int rowIndex;
+    private Integer rowIndex;
 
     @NotNull(groups = OnCreate.class)
     @NotEmpty(groups = OnCreate.class)

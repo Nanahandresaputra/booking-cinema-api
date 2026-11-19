@@ -45,7 +45,7 @@ public class RequestMovieDto {
     private String trailerUrl;
 
     @NotNull(groups = OnCreate.class)
-    private int duration;
+    private Integer duration;
 
     @NotNull(groups = OnCreate.class)
     @NotEmpty(groups = OnCreate.class)

@@ -43,7 +43,8 @@ public class SecurityConfig {
 
     @Bean
     protected SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.csrf(csrf -> csrf.disable())
+        httpSecurity.csrf(csrf -> csrf.disable()) // NOSONAR - Stateless REST API authenticated using JWT in Authorization header; no cookie-based authentication.
+
                 // .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
                 // .formLogin(form -> form.disable())
                 // .httpBasic(basic -> basic.disable());

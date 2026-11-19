@@ -35,10 +35,6 @@ public class BookedSeatEntity {
     private String status;
 
     @ManyToOne
-    @JoinColumn(name = "users_id")
-    private UserEntity user;
-
-    @ManyToOne
     @JoinColumn(name = "seat_layout_id")
     private SeatLayoutEntity seatLayout;
 

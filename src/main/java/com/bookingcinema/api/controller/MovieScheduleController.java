@@ -34,25 +34,23 @@ public class MovieScheduleController {
         this.movieScheduleRepository = movieScheduleRepository;
     }
 
-    @GetMapping
-    public WebResponseDto<List<ResponseMovieScheduleDto>> getMovieScheduleListPortal(
-            @RequestParam(required = false, defaultValue = "1") int pageNo,
-            @RequestParam(required = false, defaultValue = "10") int pageSize) {
+    @GetMapping("/{movieId}")
+    public WebResponseDto<ResponseMovieScheduleDto> getMovieScheduleListPortal(
+            @PathVariable String movieId) {
 
-        List<ResponseMovieScheduleDto> movieSchedule = movieScheduleService
-                .getMovieSchedulesListPortal(PageRequest.of(pageNo - 1, pageSize));
+        ResponseMovieScheduleDto movieSchedule = movieScheduleService
+                .getMovieSchedulesListPortal(movieId);
 
-        return WebResponseDto.<List<ResponseMovieScheduleDto>>builder()
+        return WebResponseDto.<ResponseMovieScheduleDto>builder()
                 .respCode(HttpStatus.OK.value())
-                .pageNo(pageNo)
-                .pageSize(pageSize)
                 .total(movieScheduleRepository.count())
                 .data(movieSchedule)
                 .build();
     }
 
     @PostMapping
-    public WebResponseDto<String> createMovieSchedule(@RequestBody @Validated(OnCreate.class) RequestMovieScheduleDto request) {
+    public WebResponseDto<String> createMovieSchedule(
+            @RequestBody @Validated(OnCreate.class) RequestMovieScheduleDto request) {
 
         String crateMovie = movieScheduleService.createMovieSchedule(request);
 
@@ -60,12 +58,12 @@ public class MovieScheduleController {
     }
 
     @PatchMapping("/{id}")
-    public WebResponseDto<String> updateMovieSchedule(@PathVariable String id, @RequestBody RequestMovieScheduleDto request) {
+    public WebResponseDto<String> updateMovieSchedule(@PathVariable String id,
+            @RequestBody RequestMovieScheduleDto request) {
 
         String updateMovie = movieScheduleService.updateMovieSchedule(id, request);
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(updateMovie).build();
     }
-
 
 }

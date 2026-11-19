@@ -17,14 +17,14 @@ import lombok.Setter;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class WebResponseDto<T> {
-    private int respCode;
+    private Integer respCode;
     private String message;
 
     @JsonInclude(JsonInclude.Include.NON_DEFAULT)
-    private int pageNo;
+    private Integer pageNo;
 
     @JsonInclude(JsonInclude.Include.NON_DEFAULT)
-    private int pageSize;
+    private Integer pageSize;
 
     @JsonInclude(JsonInclude.Include.NON_DEFAULT)
     private long total;

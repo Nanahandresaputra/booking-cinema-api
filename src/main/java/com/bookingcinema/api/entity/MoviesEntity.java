@@ -55,7 +55,7 @@ public class MoviesEntity {
     private String trailerUrl;
 
     @Column(columnDefinition = "INTEGER DEFAULT 0")
-    private int duration;
+    private Integer duration;
 
     @Column(length = 500)
     private String producer;

@@ -26,7 +26,7 @@ public class ResponseMovieDto {
     private String bannerImg;
     private String trailterUrl;
     @JsonInclude(JsonInclude.Include.NON_DEFAULT)
-    private int duration;
+    private Integer duration;
     private String producer;
     private String castMember;
     private String writer;
