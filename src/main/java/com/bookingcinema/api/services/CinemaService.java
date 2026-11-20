@@ -1,7 +1,6 @@
 package com.bookingcinema.api.services;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -34,11 +33,11 @@ public class CinemaService {
                 .studios(cinema.getStudios().stream().map((studio) -> ResponseStudioDto.builder()
                         .id(studio.getId())
                         .type(studio.getType())
-                        .build()).collect(Collectors.toList()))
+                        .build()).toList())
                 .latitude(cinema.getLatitude())
                 .longitude(cinema.getLongitude())
                 .isActive(cinema.getIsActive())
-                .build()).collect(Collectors.toList());
+                .build()).toList();
     }
 
     @Transactional

@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.request.RequestUserDto;
 import com.bookingcinema.api.dto.response.ResponseUserDto;
 import com.bookingcinema.api.entity.UserEntity;
@@ -68,8 +69,8 @@ public class UserService implements UserDetailsService {
         user.setName(request.getName());
         user.setEmail(request.getEmail());
         user.setPassword(pwEncoder.encode(decodePw));
-        user.setRole("admin");
-        user.setIsActive(request.getIsActive());
+        user.setRole(ConstantValue.USER_ROLE.ADMIN.getValue());
+        user.setIsActive(true);
 
         userRepository.save(user);
 

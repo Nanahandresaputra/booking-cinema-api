@@ -52,6 +52,10 @@ public class MovieSchedulesEntity {
     @ColumnDefault("0")
     private Integer price;
 
+    @Column(nullable = false)
+    @ColumnDefault("draft")
+    private String status;
+
     @Column(name = "created_at", updatable = false)
     @CreationTimestamp
     private OffsetDateTime createdAt;

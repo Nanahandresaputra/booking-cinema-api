@@ -9,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.request.RequestLoginDto;
 import com.bookingcinema.api.dto.request.RequestUserDto;
 import com.bookingcinema.api.dto.response.ResponseUserDto;
@@ -59,8 +60,8 @@ public class AuthService {
                 user.setName(request.getName());
                 user.setEmail(request.getEmail());
                 user.setPassword(pwEncoder.encode(decodePw));
-                user.setRole("customer");
-                user.setIsActive(request.getIsActive());
+                user.setRole(ConstantValue.USER_ROLE.CUSTOMER.getValue());
+                user.setIsActive(true);
 
                 userRepository.save(user);
 

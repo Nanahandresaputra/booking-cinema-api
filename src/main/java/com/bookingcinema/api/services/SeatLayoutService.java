@@ -26,7 +26,7 @@ public class SeatLayoutService {
 
     public List<ResponseSeatLayoutDto> getSeatLayoutByStudio(String id) {
         StudioEntity studioData = studioRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
-        List<SeatLayoutEntity> seatLayoutData = seatLayoutRepository.findByStudio(studioData);
+        List<SeatLayoutEntity> seatLayoutData = seatLayoutRepository.findByStudio(studioData).orElseThrow(ResourceNotFoundException::new);
 
         return seatLayoutData.stream().map(seat -> ResponseSeatLayoutDto.builder()
                 .id(seat.getId())

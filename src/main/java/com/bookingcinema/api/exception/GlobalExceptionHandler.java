@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,7 +35,7 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(DataIntegrityViolationException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
-                "Bad Request.")
+                ConstantValue.ERROR_MESSAGE.BAD_REQUEST.getValue())
                 .build();
     }
 
@@ -43,7 +44,7 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(ConstraintViolationException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
-                "Bad Request.")
+                ConstantValue.ERROR_MESSAGE.BAD_REQUEST.getValue())
                 .build();
     }
 
@@ -52,7 +53,7 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(HttpMessageNotReadableException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
-                "Bad Request.")
+                ConstantValue.ERROR_MESSAGE.BAD_REQUEST.getValue())
                 .build();
     }
 
@@ -61,7 +62,7 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(MethodArgumentNotValidException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
-                "Bad Request.")
+                ConstantValue.ERROR_MESSAGE.BAD_REQUEST.getValue())
                 .build();
     }
 
@@ -70,7 +71,7 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(ResourceNotFoundException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.NOT_FOUND.value()).message(
-                "Data not found.")
+                ConstantValue.ERROR_MESSAGE.NOT_FOUND.getValue())
                 .build();
     }
 
@@ -84,7 +85,7 @@ public class GlobalExceptionHandler {
                 request.getRequestURI(), requestBody, exception.getMessage(), exception);
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
-                "Bad Request.")
+                ConstantValue.ERROR_MESSAGE.BAD_REQUEST.getValue())
                 .build();
     }
 
@@ -93,7 +94,7 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(UnexpectedTypeException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value()).message(
-                "Bad Request.")
+                ConstantValue.ERROR_MESSAGE.BAD_REQUEST.getValue())
                 .build();
     }
 
@@ -101,7 +102,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AuthenticationException.class)
     public WebResponseDto<String> exception(AuthenticationException exception) {
         return WebResponseDto.<String>builder().respCode(HttpStatus.UNAUTHORIZED.value())
-                .message("Unauthorized").build();
+                .message(ConstantValue.ERROR_MESSAGE.UNAUTHORIZED.getValue()).build();
     }
 
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
@@ -109,7 +110,7 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(BadCredentialsException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.UNAUTHORIZED.value())
-                .message("Invalid email or password.").build();
+                .message(ConstantValue.ERROR_MESSAGE.INVALID_CREDENTIAL.getValue()).build();
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -117,32 +118,41 @@ public class GlobalExceptionHandler {
     public WebResponseDto<String> exception(NoResourceFoundException exception) {
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.BAD_REQUEST.value())
-                .message("Bad Request.").build();
+                .message(ConstantValue.ERROR_MESSAGE.BAD_REQUEST.getValue()).build();
     }
 
     @ResponseStatus(HttpStatus.FORBIDDEN)
     @ExceptionHandler(InsufficientAuthenticationException.class)
     public WebResponseDto<String> exception(InsufficientAuthenticationException exception) {
         return WebResponseDto.<String>builder().respCode(HttpStatus.FORBIDDEN.value())
-                .message("Forbidden").build();
+                .message(ConstantValue.ERROR_MESSAGE.FORBIDDEN.getValue()).build();
     }
 
     @ResponseStatus(HttpStatus.FORBIDDEN)
     @ExceptionHandler(AuthorizationDeniedException.class)
     public WebResponseDto<String> exception(AuthorizationDeniedException exception) {
         return WebResponseDto.<String>builder().respCode(HttpStatus.FORBIDDEN.value())
-                .message("Forbidden").build();
+                .message(ConstantValue.ERROR_MESSAGE.FORBIDDEN.getValue()).build();
+    }
+
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(InvalidStatusException.class)
+    public WebResponseDto<String> exception(InvalidStatusException exception) {
+
+        log.error(exception.getClass().getName());
+
+        return WebResponseDto.<String>builder().respCode(HttpStatus.CONFLICT.value())
+                .message(ConstantValue.ERROR_MESSAGE.INVALID_STATUS_GENERAL.getValue()).build();
     }
 
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(Exception.class)
-
     public WebResponseDto<String> exception(Exception exception) {
 
         log.error(exception.getClass().getName());
 
         return WebResponseDto.<String>builder().respCode(HttpStatus.INTERNAL_SERVER_ERROR.value())
-                .message("Internal Server Error").build();
+                .message(ConstantValue.ERROR_MESSAGE.INTERNAL_SERVER_ERROR.getValue()).build();
     }
 
     private String getRequestBody(HttpServletRequest request) {

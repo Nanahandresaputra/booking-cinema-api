@@ -1,7 +1,6 @@
 package com.bookingcinema.api.services;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,13 +25,12 @@ public class CategoryService {
     public List<ResponseCategoryDto> getCategories(Pageable pageable) {
         Page<CategoriesEntity> categories = categoryRepository.findAll(pageable);
 
-        List<ResponseCategoryDto> categoriesData = categories.stream().map(category -> ResponseCategoryDto.builder()
+        return  categories.stream().map(category -> ResponseCategoryDto.builder()
                 .id(category.getId())
                 .name(category.getName())
                 .isActive(category.getIsActive())
-                .build()).collect(Collectors.toList());
+                .build()).toList();
 
-        return categoriesData;
     }
 
     @Transactional
@@ -50,7 +48,7 @@ public class CategoryService {
 
     @Transactional
     public String updateCategory(String id, RequestCategoryDto request) {
-        CategoriesEntity category = categoryRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
+        CategoriesEntity category = categoryRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
 
         if(request.getName() != null){
             category.setName(request.getName());

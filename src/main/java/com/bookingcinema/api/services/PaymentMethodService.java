@@ -25,7 +25,7 @@ public class PaymentMethodService {
     public List<ResponsePaymentMethodDto> getAllPaymentMethods(Pageable pageable) {
         Page<PaymentMethodEntity> paymentMethodDatas = paymentMethodRepository.findAll(pageable);
 
-        return paymentMethodDatas.stream().map((payment) -> ResponsePaymentMethodDto.builder()
+        return paymentMethodDatas.stream().map(payment -> ResponsePaymentMethodDto.builder()
                 .id(payment.getId())
                 .code(payment.getCode())
                 .name(payment.getName())

@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 public class RequestMovieScheduleDto {
     @NotNull(groups = OnCreate.class)
     private LocalTime timeSchedule;
-    
+
     @NotNull(groups = OnCreate.class)
     private LocalDate dateSchedule;
 
@@ -30,5 +30,8 @@ public class RequestMovieScheduleDto {
     private String studioId;
 
     @NotNull(groups = OnCreate.class)
-    private int price;
+    private Integer price;
+
+    @NotNull(groups = OnCreate.class)
+    private String status;
 }
