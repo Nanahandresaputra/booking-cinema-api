@@ -11,7 +11,6 @@ import com.bookingcinema.api.dto.response.ResponseAgeRatingDto;
 import com.bookingcinema.api.dto.response.ResponseMovieDto;
 import com.bookingcinema.api.dto.response.ResponseMovieScheduleDto;
 import com.bookingcinema.api.dto.response.ResponseMovieScheduleType.DetailMovieSchedule;
-import com.bookingcinema.api.entity.BookedSeatEntity;
 import com.bookingcinema.api.entity.MovieSchedulesEntity;
 import com.bookingcinema.api.entity.MoviesEntity;
 import com.bookingcinema.api.entity.SeatLayoutEntity;
@@ -45,8 +44,7 @@ public class MovieScheduleService {
         public ResponseMovieScheduleDto getMovieSchedulesListPortal(String id) {
 
                 MoviesEntity movieData = movieRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
-                List<MovieSchedulesEntity> movieSchedules = movieScheduleRepository.findAllByMovie(movieData)
-                                .orElseThrow(ResourceNotFoundException::new);
+                List<MovieSchedulesEntity> movieSchedules = movieScheduleRepository.findAllByMovie(movieData);
 
                 return ResponseMovieScheduleDto.builder()
                                 .movie(ResponseMovieDto.builder()
@@ -102,8 +100,7 @@ public class MovieScheduleService {
 
                 if (request.getStatus().equals(ConstantValue.MOVIE_SCHEDULE_STATUS.PUBLISHED.getValue())) {
                         List<SeatLayoutEntity> seatLayoutDataByStudioSchedule = seatLayoutRepository
-                                        .findByStudio(studioData)
-                                        .orElseThrow(ResourceNotFoundException::new);
+                                        .findByStudio(studioData);
 
                         List<RequestBookedSeatDto> requestBookedSeat = seatLayoutDataByStudioSchedule.stream()
                                         .map(seat -> RequestBookedSeatDto.builder()
@@ -178,8 +175,7 @@ public class MovieScheduleService {
                                         .orElseThrow(ResourceNotFoundException::new);
 
                         List<SeatLayoutEntity> seatLayoutDataByStudioSchedule = seatLayoutRepository
-                                        .findByStudio(studioData)
-                                        .orElseThrow(ResourceNotFoundException::new);
+                                        .findByStudio(studioData);
 
                         List<RequestBookedSeatDto> requestBookedSeat = seatLayoutDataByStudioSchedule.stream()
                                         .map(seat -> RequestBookedSeatDto.builder()

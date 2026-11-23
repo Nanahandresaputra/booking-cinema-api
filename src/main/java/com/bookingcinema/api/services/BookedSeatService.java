@@ -6,7 +6,9 @@ import org.springframework.stereotype.Service;
 
 import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.request.RequestBookedSeatDto;
+import com.bookingcinema.api.dto.response.ResponseBookedSeatDto;
 import com.bookingcinema.api.entity.BookedSeatEntity;
+import com.bookingcinema.api.entity.MovieSchedulesEntity;
 import com.bookingcinema.api.exception.InvalidStatusException;
 import com.bookingcinema.api.exception.ResourceNotFoundException;
 import com.bookingcinema.api.repository.BookedSeatRepository;
@@ -27,6 +29,20 @@ public class BookedSeatService {
                 this.seatLayoutRepository = seatLayoutRepository;
         }
 
+        public List<ResponseBookedSeatDto> getBookedSeats(String movieScheduleId) {
+                MovieSchedulesEntity movieScheduleData = movieScheduleRepository.findById(movieScheduleId)
+                                .orElseThrow(ResourceNotFoundException::new);
+
+                List<BookedSeatEntity> bookedSeatData = bookedSeatRepository.findAllByMovieSchedule(movieScheduleData);
+
+                return bookedSeatData.stream().map(bookedSeat -> ResponseBookedSeatDto.builder()
+                                .id(bookedSeat.getId())
+                                .numberSeat(bookedSeat.getSeatLayout().getNumberSeat())
+                                .rowIndex(bookedSeat.getSeatLayout().getRowIndex())
+                                .status(bookedSeat.getStatus())
+                                .build()).toList();
+        }
+
         public String createBulkBookedSeat(List<RequestBookedSeatDto> requests) {
 
                 List<BookedSeatEntity> bookedSeatEntities = requests.stream().map(request -> BookedSeatEntity.builder()
@@ -44,7 +60,7 @@ public class BookedSeatService {
 
         public String updateStatusBookedSeat(String id, String status) {
 
-                BookedSeatEntity bookedSeatData = bookedSeatRepository.findById(id)
+                BookedSeatEntity bookedSeatData = bookedSeatRepository.findByIdForUpdate(id)
                                 .orElseThrow(ResourceNotFoundException::new);
 
                 if (((status != null) && ConstantValue.validateBookedSeatStatus(status)) || bookedSeatData.getStatus()

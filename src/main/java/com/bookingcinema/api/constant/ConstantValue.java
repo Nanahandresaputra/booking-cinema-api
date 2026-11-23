@@ -2,6 +2,7 @@
 package com.bookingcinema.api.constant;
 
 import java.util.List;
+
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -163,4 +164,22 @@ public class ConstantValue {
                 || statusData.equals(ConstantValue.BOOKED_SEAT_STATUS.ONAVALILABLE.getValue());
     }
 
+    @Getter
+    @RequiredArgsConstructor
+    public enum XENDIT_PAYMENT_STATUS {
+        VOIDED("VOIDED"),
+        REVERSED("REVERSED"),
+        SUCCESS("SUCCESS");
+
+        private final String value;
+
+        public static XENDIT_PAYMENT_STATUS fromValue(String value) {
+            for (XENDIT_PAYMENT_STATUS status : values()) {
+                if (status.value.equalsIgnoreCase(value)) {
+                    return status;
+                }
+            }
+            throw new IllegalArgumentException("Unknown status: " + value);
+        }
+    }
 }

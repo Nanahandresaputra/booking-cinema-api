@@ -4,10 +4,19 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.bookingcinema.api.entity.BookedSeatEntity;
 import com.bookingcinema.api.entity.MovieSchedulesEntity;
 
+import jakarta.persistence.LockModeType;
+
 public interface BookedSeatRepository extends JpaRepository<BookedSeatEntity, String> {
-    Optional<List<BookedSeatEntity>> findAllByMovieSchedule(MovieSchedulesEntity movieSchedulesEntity);
+    List<BookedSeatEntity> findAllByMovieSchedule(MovieSchedulesEntity movieSchedulesEntity);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT bs from BookedSeatEntity bs WHERE bs.id = :id")
+    Optional<BookedSeatEntity> findByIdForUpdate(@Param("id") String id);
 }
