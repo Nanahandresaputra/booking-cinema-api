@@ -41,7 +41,7 @@ public class CinemaService {
     }
 
     @Transactional
-    public String createCinema(RequestCinemaDto request) {
+    public void createCinema(RequestCinemaDto request) {
 
         CinemasEntity cinema = new CinemasEntity();
 
@@ -52,12 +52,10 @@ public class CinemaService {
         cinema.setIsActive(request.getIsActive());
 
         cinemaRepository.save(cinema);
-
-        return "Success";
     }
 
     @Transactional
-    public String updateCinema(String id, RequestCinemaDto request) {
+    public void updateCinema(String id, RequestCinemaDto request) {
         CinemasEntity cinema = cinemaRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException());
 
         if (request.getName() != null) {
@@ -82,8 +80,6 @@ public class CinemaService {
         }
 
         cinemaRepository.save(cinema);
-
-        return "Success";
 
     }
 

@@ -1,8 +1,13 @@
 package com.bookingcinema.api.services;
 
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.request.RequestBookedSeatDto;
@@ -20,18 +25,23 @@ public class BookedSeatService {
         private final BookedSeatRepository bookedSeatRepository;
         private final SeatLayoutRepository seatLayoutRepository;
         private final MovieScheduleRepository movieScheduleRepository;
+        private final BookedSeatServiceBulk bookedSeatServiceBulk;
 
         public BookedSeatService(BookedSeatRepository bookedSeatRepository,
                         MovieScheduleRepository movieScheduleRepository,
-                        SeatLayoutRepository seatLayoutRepository) {
+                        SeatLayoutRepository seatLayoutRepository, BookedSeatServiceBulk bookedSeatServiceBulk) {
                 this.bookedSeatRepository = bookedSeatRepository;
                 this.movieScheduleRepository = movieScheduleRepository;
                 this.seatLayoutRepository = seatLayoutRepository;
+                this.bookedSeatServiceBulk = bookedSeatServiceBulk;
         }
 
         public List<ResponseBookedSeatDto> getBookedSeats(String movieScheduleId) {
                 MovieSchedulesEntity movieScheduleData = movieScheduleRepository.findById(movieScheduleId)
                                 .orElseThrow(ResourceNotFoundException::new);
+
+                bookedSeatServiceBulk.updateBulkStatusBookedSeat(movieScheduleData,
+                                ConstantValue.BOOKED_SEAT_STATUS.ONAVALILABLE.getValue());
 
                 List<BookedSeatEntity> bookedSeatData = bookedSeatRepository.findAllByMovieSchedule(movieScheduleData);
 
@@ -43,22 +53,8 @@ public class BookedSeatService {
                                 .build()).toList();
         }
 
-        public String createBulkBookedSeat(List<RequestBookedSeatDto> requests) {
-
-                List<BookedSeatEntity> bookedSeatEntities = requests.stream().map(request -> BookedSeatEntity.builder()
-                                .seatLayout(seatLayoutRepository.findById(request.getSeatLayoutId())
-                                                .orElseThrow(ResourceNotFoundException::new))
-                                .movieSchedule(movieScheduleRepository.findById(request.getMoviesSchedulesId())
-                                                .orElseThrow(ResourceNotFoundException::new))
-                                .status(request.getStatus())
-                                .build()).toList();
-
-                bookedSeatRepository.saveAll(bookedSeatEntities);
-
-                return "Success";
-        }
-
-        public String updateStatusBookedSeat(String id, String status) {
+        @Transactional
+        public void updateStatusBookedSeat(String id, String status) {
 
                 BookedSeatEntity bookedSeatData = bookedSeatRepository.findByIdForUpdate(id)
                                 .orElseThrow(ResourceNotFoundException::new);
@@ -69,7 +65,5 @@ public class BookedSeatService {
                 } else {
                         throw new InvalidStatusException();
                 }
-
-                return "Success";
         }
 }

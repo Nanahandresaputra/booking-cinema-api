@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestAgeRatingDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
@@ -55,16 +56,16 @@ public class AgeRatingController {
     @PostMapping
     public WebResponseDto<String> createAgeRating(
             @Validated(OnCreate.class) @ModelAttribute RequestAgeRatingDto request) {
-        String createAgeRatingService = ageRatingService.createAgeRating(request);
+        ageRatingService.createAgeRating(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(createAgeRatingService).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE).build();
     }
 
     @PatchMapping("/{id}")
     public WebResponseDto<String> updateAgeRating(
             @PathVariable String id, @ModelAttribute RequestAgeRatingDto request) {
-        String updateAgeRatingService = ageRatingService.updateAgeRating(id, request);
+        ageRatingService.updateAgeRating(id, request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(updateAgeRatingService).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE).build();
     }
 }

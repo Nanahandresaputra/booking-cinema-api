@@ -3,6 +3,7 @@ package com.bookingcinema.api.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestMovieScheduleDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
@@ -52,18 +53,20 @@ public class MovieScheduleController {
     public WebResponseDto<String> createMovieSchedule(
             @RequestBody @Validated(OnCreate.class) RequestMovieScheduleDto request) {
 
-        String crateMovie = movieScheduleService.createMovieSchedule(request);
+        movieScheduleService.createMovieSchedule(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(crateMovie).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
     @PatchMapping("/{id}")
     public WebResponseDto<String> updateMovieSchedule(@PathVariable String id,
             @RequestBody RequestMovieScheduleDto request) {
 
-        String updateMovie = movieScheduleService.updateMovieSchedule(id, request);
+        movieScheduleService.updateMovieSchedule(id, request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(updateMovie).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
 }

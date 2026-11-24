@@ -2,6 +2,7 @@ package com.bookingcinema.api.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestLoginDto;
 import com.bookingcinema.api.dto.request.RequestUserDto;
@@ -23,7 +24,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/auth")
 public class AuthController {
 
-
     private final AuthService authService;
 
     private final JwtTools jwtTools;
@@ -38,18 +38,21 @@ public class AuthController {
 
         ResponseUserDto authenticatedUser = authService.login(request);
 
-        String jwtToken = jwtTools.generateToken(authenticatedUser.getEmail(), authenticatedUser.getName(), authenticatedUser.getId());
+        String jwtToken = jwtTools.generateToken(authenticatedUser.getEmail(), authenticatedUser.getName(),
+                authenticatedUser.getId());
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message("Success").token(jwtToken)
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .token(jwtToken)
                 .build();
     }
 
     @PostMapping("/register")
     public WebResponseDto<String> authRegister(@RequestBody RequestUserDto request) {
 
-        String registerSucces = authService.registerCustomer(request);
+        authService.registerCustomer(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(registerSucces).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
     @GetMapping("/check-auth")

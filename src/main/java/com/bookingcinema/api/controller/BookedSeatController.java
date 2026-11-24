@@ -3,6 +3,7 @@ package com.bookingcinema.api.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.response.ResponseBookedSeatDto;
 import com.bookingcinema.api.services.BookedSeatService;
@@ -29,7 +30,7 @@ public class BookedSeatController {
 
         return WebResponseDto.<List<ResponseBookedSeatDto>>builder()
                 .respCode(HttpStatus.OK.value())
-                .message("Success")
+                .message(ConstantValue.SUCCESS_MESSAGE)
                 .data(bookSeatData)
                 .build();
     }

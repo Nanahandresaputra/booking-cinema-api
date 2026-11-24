@@ -37,7 +37,7 @@ public class SeatLayoutService {
     }
 
     @Transactional
-    public String createSeatLayout(ReequestSeatLayoutBulkDto request) {
+    public void createSeatLayout(ReequestSeatLayoutBulkDto request) {
 
         StudioEntity studioData = studioRepository.findById(request.getStudioId())
                 .orElseThrow(ResourceNotFoundException::new);
@@ -56,12 +56,10 @@ public class SeatLayoutService {
         }).toList();
 
         seatLayoutRepository.saveAll(seatLayoutEntityCreate);
-
-        return "Success";
     }
 
     @Transactional
-    public String updateSeatLayout(String id, RequestSeatLayoutDto request) {
+    public void updateSeatLayout(String id, RequestSeatLayoutDto request) {
         SeatLayoutEntity seatLayoutEntity = seatLayoutRepository.findById(id)
                 .orElseThrow(ResourceNotFoundException::new);
 
@@ -78,7 +76,5 @@ public class SeatLayoutService {
         }
 
         seatLayoutRepository.save(seatLayoutEntity);
-
-        return "Success";
     }
 }

@@ -34,7 +34,7 @@ public class PaymentMethodService {
     }
 
     @Transactional
-    public String cratePaymentMethod(RequestPaymentMethodDto request) {
+    public void cratePaymentMethod(RequestPaymentMethodDto request) {
         PaymentMethodEntity paymentMethod = new PaymentMethodEntity();
 
         paymentMethod.setCode(request.getCode());
@@ -42,12 +42,10 @@ public class PaymentMethodService {
         paymentMethod.setIsActive(request.getIsActive());
 
         paymentMethodRepository.save(paymentMethod);
-
-        return "Success";
     }
 
     @Transactional
-    public String updatePaymentMethod(String id, RequestPaymentMethodDto request) {
+    public void updatePaymentMethod(String id, RequestPaymentMethodDto request) {
         PaymentMethodEntity paymentMethod = paymentMethodRepository.findById(id)
                 .orElseThrow(ResourceNotFoundException::new);
 
@@ -59,14 +57,11 @@ public class PaymentMethodService {
             paymentMethod.setName(request.getName());
         }
 
-        
-        if(request.getIsActive() != null){
+        if (request.getIsActive() != null) {
             paymentMethod.setIsActive(request.getIsActive());
         }
 
         paymentMethodRepository.save(paymentMethod);
-
-        return "Success";
     }
 
 }

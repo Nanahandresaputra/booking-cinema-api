@@ -35,11 +35,11 @@ public class AgeRatingService {
                 .code(ageRating.getCode())
                 .logoImg(ageRating.getLogoImg())
                 .build())
-        .toList();
+                .toList();
     }
 
     @Transactional
-    public String createAgeRating(RequestAgeRatingDto request) {
+    public void createAgeRating(RequestAgeRatingDto request) {
 
         String uploadedImg = r2StorageTools.uploadImageToR2(request.getLogo(), "age_ratings", request.getName(),
                 ConstantValue.ALLOWED_TYPES_IMAGE);
@@ -52,11 +52,10 @@ public class AgeRatingService {
 
         ageRatingRepository.save(ageRating);
 
-        return "Success";
     }
 
     @Transactional
-    public String updateAgeRating(String id, RequestAgeRatingDto request) {
+    public void updateAgeRating(String id, RequestAgeRatingDto request) {
 
         AgeRatingsEntity exitingAgeRating = ageRatingRepository.findById(id)
                 .orElseThrow(ResourceNotFoundException::new);
@@ -81,7 +80,6 @@ public class AgeRatingService {
 
         ageRatingRepository.save(exitingAgeRating);
 
-        return "Success";
     }
 
 }

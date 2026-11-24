@@ -34,7 +34,7 @@ public class CategoryService {
     }
 
     @Transactional
-    public String createCategory(RequestCategoryDto request) {
+    public void createCategory(RequestCategoryDto request) {
         CategoriesEntity category = new CategoriesEntity();
 
         category.setName(request.getName());
@@ -42,12 +42,10 @@ public class CategoryService {
         category.setIsActive(request.getIsActive());
 
         categoryRepository.save(category);
-
-        return "Success";
     }
 
     @Transactional
-    public String updateCategory(String id, RequestCategoryDto request) {
+    public void updateCategory(String id, RequestCategoryDto request) {
         CategoriesEntity category = categoryRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
 
         if(request.getName() != null){
@@ -61,8 +59,6 @@ public class CategoryService {
        
 
         categoryRepository.save(category);
-
-        return "Success";
     }
 
 }

@@ -7,6 +7,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.ReequestSeatLayoutBulkDto;
 import com.bookingcinema.api.dto.request.RequestSeatLayoutDto;
@@ -36,7 +37,7 @@ public class SeatLayoutController {
         List<ResponseSeatLayoutDto> seatLayoutDatas = seatLayoutService.getSeatLayoutByStudio(studiId);
         return WebResponseDto.<List<ResponseSeatLayoutDto>>builder()
                 .respCode(HttpStatus.OK.value())
-                .message("Success")
+                .message(ConstantValue.SUCCESS_MESSAGE)
                 .total(seatLayoutRepository.count())
                 .data(seatLayoutDatas)
                 .build();
@@ -45,21 +46,21 @@ public class SeatLayoutController {
     @PostMapping
     public WebResponseDto<String> createSeatDataByStudio(
             @RequestBody @Validated(OnCreate.class) ReequestSeatLayoutBulkDto request) {
-        String data = seatLayoutService.createSeatLayout(request);
+        seatLayoutService.createSeatLayout(request);
 
         return WebResponseDto.<String>builder()
                 .respCode(HttpStatus.OK.value())
-                .message(data)
+                .message(ConstantValue.SUCCESS_MESSAGE)
                 .build();
     }
 
     @PatchMapping("/{id}")
     public WebResponseDto<String> updateSeatLayout(@PathVariable String id, @RequestBody RequestSeatLayoutDto request) {
-        String data = seatLayoutService.updateSeatLayout(id, request);
+        seatLayoutService.updateSeatLayout(id, request);
 
         return WebResponseDto.<String>builder()
                 .respCode(HttpStatus.OK.value())
-                .message(data)
+                .message(ConstantValue.SUCCESS_MESSAGE)
                 .build();
     }
 

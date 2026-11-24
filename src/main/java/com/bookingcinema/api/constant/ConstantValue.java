@@ -14,6 +14,8 @@ public class ConstantValue {
             "image/avif");
     public static final String MOVIE_FOLDER_LABEL = "movies";
 
+    public static final String SUCCESS_MESSAGE = "Success";
+
     @Getter
     @RequiredArgsConstructor
     public enum USER_ROLE {

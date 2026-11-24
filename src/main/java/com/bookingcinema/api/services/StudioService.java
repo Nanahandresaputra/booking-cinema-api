@@ -23,7 +23,7 @@ public class StudioService {
     }
 
     @Transactional
-    public String createStudio(RequestStudioDto request) {
+    public void createStudio(RequestStudioDto request) {
 
         CinemasEntity cinemaData = cinemaRepository.findById(request.getCinemaId())
                 .orElseThrow(ResourceNotFoundException::new);
@@ -34,12 +34,10 @@ public class StudioService {
         studio.setCinema(cinemaData);
 
         studioRepository.save(studio);
-
-        return "Success";
     }
 
     @Transactional
-    public String updateStudio(String id, RequestStudioDto request) {
+    public void updateStudio(String id, RequestStudioDto request) {
 
         StudioEntity studio = studioRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
 
@@ -52,8 +50,6 @@ public class StudioService {
         }
 
         studioRepository.save(studio);
-
-        return "Success";
 
     }
 

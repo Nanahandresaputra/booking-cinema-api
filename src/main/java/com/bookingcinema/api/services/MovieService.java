@@ -98,23 +98,25 @@ public class MovieService {
         }
 
         @Transactional
-        public String createMovie(RequestMovieDto request) {
+        public void createMovie(RequestMovieDto request) {
 
                 AgeRatingsEntity ageRating = ageRatingRepository.findById(request.getAgeRatingId())
                                 .orElseThrow(ResourceNotFoundException::new);
 
                 List<CategoriesEntity> categories = request.getCategoriesId().stream().map(categoryId -> {
                         return categoryRepository.findById(categoryId)
-                        .orElseThrow(ResourceNotFoundException::new);
+                                        .orElseThrow(ResourceNotFoundException::new);
                 }).toList();
 
                 MoviesEntity movie = new MoviesEntity();
 
-                String posterUrl = r2StorageTools.uploadImageToR2(request.getPosterImg(), ConstantValue.MOVIE_FOLDER_LABEL,
+                String posterUrl = r2StorageTools.uploadImageToR2(request.getPosterImg(),
+                                ConstantValue.MOVIE_FOLDER_LABEL,
                                 "poster" + request.getName(),
                                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
-                String bannerUrl = r2StorageTools.uploadImageToR2(request.getBannerImg(), ConstantValue.MOVIE_FOLDER_LABEL,
+                String bannerUrl = r2StorageTools.uploadImageToR2(request.getBannerImg(),
+                                ConstantValue.MOVIE_FOLDER_LABEL,
                                 "banner" + request.getName(),
                                 ConstantValue.ALLOWED_TYPES_IMAGE);
 
@@ -143,16 +145,14 @@ public class MovieService {
                 }).toList();
 
                 movieCategoryPivotRepository.saveAll(setMovieCategoryData);
-
-                return "Success";
         }
 
         @Transactional
-        public String updateMovie(String id, RequestMovieDto request) {
+        public void updateMovie(String id, RequestMovieDto request) {
 
                 MoviesEntity movie = movieRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
 
-                 String validateStr = request.getName() != null ? request.getName() : movie.getName();
+                String validateStr = request.getName() != null ? request.getName() : movie.getName();
 
                 if (request.getAgeRatingId() != null) {
                         AgeRatingsEntity ageRating = ageRatingRepository.findById(request.getAgeRatingId())
@@ -178,7 +178,7 @@ public class MovieService {
                         if (newCategories != null) {
                                 List<CategoriesEntity> validCategoriesToSave = newCategories.stream()
                                                 .map(categoryId -> {
-                                                       return  categoryRepository
+                                                        return categoryRepository
                                                                         .findById(categoryId)
                                                                         .orElseThrow(ResourceNotFoundException::new);
                                                 }).toList();
@@ -204,7 +204,7 @@ public class MovieService {
 
                                 List<CategoriesEntity> validCategoriesToDelete = notIncludedCurrent.stream()
                                                 .map(categoryId -> {
-                                                        return  categoryRepository
+                                                        return categoryRepository
                                                                         .findById(categoryId)
                                                                         .orElseThrow(ResourceNotFoundException::new);
                                                 }).toList();
@@ -222,9 +222,8 @@ public class MovieService {
 
                 if (request.getPosterImg() != null) {
 
-                       
-
-                        String posterUrl = r2StorageTools.uploadImageToR2(request.getPosterImg(), ConstantValue.MOVIE_FOLDER_LABEL,
+                        String posterUrl = r2StorageTools.uploadImageToR2(request.getPosterImg(),
+                                        ConstantValue.MOVIE_FOLDER_LABEL,
                                         "poster" + validateStr,
                                         ConstantValue.ALLOWED_TYPES_IMAGE);
 
@@ -235,7 +234,8 @@ public class MovieService {
 
                 if (request.getBannerImg() != null) {
 
-                        String bannerUrl = r2StorageTools.uploadImageToR2(request.getBannerImg(), ConstantValue.MOVIE_FOLDER_LABEL,
+                        String bannerUrl = r2StorageTools.uploadImageToR2(request.getBannerImg(),
+                                        ConstantValue.MOVIE_FOLDER_LABEL,
                                         "banner" + validateStr,
                                         ConstantValue.ALLOWED_TYPES_IMAGE);
 
@@ -280,8 +280,6 @@ public class MovieService {
                 if (request.getIsActive() != null) {
                         movie.setIsActive(request.getIsActive());
                 }
-
-                return "Success";
 
         }
 

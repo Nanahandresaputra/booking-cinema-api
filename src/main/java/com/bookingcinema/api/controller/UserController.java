@@ -2,6 +2,7 @@ package com.bookingcinema.api.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestUserDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
@@ -39,16 +40,18 @@ public class UserController {
             @RequestParam(required = false, defaultValue = "10") int pageSize) {
         List<ResponseUserDto> users = userService.getManyUsers(PageRequest.of(pageNo - 1, pageSize));
 
-        return WebResponseDto.<List<ResponseUserDto>>builder().respCode(HttpStatus.OK.value()).message("Success")
+        return WebResponseDto.<List<ResponseUserDto>>builder().respCode(HttpStatus.OK.value())
+                .message(ConstantValue.SUCCESS_MESSAGE)
                 .pageNo(pageNo).pageSize(pageSize).total(userRepository.count()).data(users).build();
     }
 
     @PostMapping
     public WebResponseDto<String> postMethodName(@RequestBody @Validated(OnCreate.class) RequestUserDto request) {
 
-        String user = userService.crateUserForAdmin(request);
+        userService.crateUserForAdmin(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(user).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
 }

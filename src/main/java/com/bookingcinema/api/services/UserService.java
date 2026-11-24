@@ -3,7 +3,6 @@ package com.bookingcinema.api.services;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
@@ -59,7 +58,7 @@ public class UserService implements UserDetailsService {
     }
 
     @Transactional
-    public String crateUserForAdmin(RequestUserDto request) {
+    public void crateUserForAdmin(RequestUserDto request) {
         UserEntity user = new UserEntity();
 
         byte[] rawPw = Base64.getDecoder().decode(request.getPassword());
@@ -73,8 +72,6 @@ public class UserService implements UserDetailsService {
         user.setIsActive(true);
 
         userRepository.save(user);
-
-        return "Success";
     }
 
 }

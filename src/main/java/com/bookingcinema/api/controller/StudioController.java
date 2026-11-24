@@ -3,6 +3,7 @@ package com.bookingcinema.api.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestStudioDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
@@ -28,9 +29,10 @@ public class StudioController {
     @PostMapping
     public WebResponseDto<String> postMethodName(@RequestBody @Validated(OnCreate.class) RequestStudioDto request) {
 
-        String studioData = studioService.createStudio(request);
+        studioService.createStudio(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(studioData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
     @PatchMapping("/{id}")
@@ -38,9 +40,10 @@ public class StudioController {
             @PathVariable String id,
             @RequestBody RequestStudioDto request) {
 
-        String studioData = studioService.updateStudio(id, request);
+        studioService.updateStudio(id, request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(studioData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
 }

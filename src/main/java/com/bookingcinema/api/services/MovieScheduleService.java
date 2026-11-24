@@ -28,16 +28,16 @@ public class MovieScheduleService {
         private final MovieScheduleRepository movieScheduleRepository;
         private final MovieRepository movieRepository;
         private final StudioRepository studioRepository;
-        private final BookedSeatService bookedSeatService;
+        private final BookedSeatServiceBulk bookedSeatServiceBulk;
         private final SeatLayoutRepository seatLayoutRepository;
 
         public MovieScheduleService(MovieScheduleRepository movieScheduleRepository, MovieRepository movieRepository,
-                        StudioRepository studioRepository, BookedSeatService bookedSeatService,
+                        StudioRepository studioRepository, BookedSeatServiceBulk bookedSeatServiceBulk,
                         SeatLayoutRepository seatLayoutRepository) {
                 this.movieScheduleRepository = movieScheduleRepository;
                 this.movieRepository = movieRepository;
                 this.studioRepository = studioRepository;
-                this.bookedSeatService = bookedSeatService;
+                this.bookedSeatServiceBulk = bookedSeatServiceBulk;
                 this.seatLayoutRepository = seatLayoutRepository;
         }
 
@@ -75,7 +75,7 @@ public class MovieScheduleService {
         }
 
         @Transactional
-        public String createMovieSchedule(RequestMovieScheduleDto request) {
+        public void createMovieSchedule(RequestMovieScheduleDto request) {
 
                 MovieSchedulesEntity movieSchedule = new MovieSchedulesEntity();
 
@@ -111,14 +111,12 @@ public class MovieScheduleService {
                                                         .build())
                                         .toList();
 
-                        bookedSeatService.createBulkBookedSeat(requestBookedSeat);
+                        bookedSeatServiceBulk.createBulkBookedSeat(requestBookedSeat);
                 }
-
-                return "Success";
         }
 
         @Transactional
-        public String updateMovieSchedule(String id, RequestMovieScheduleDto request) {
+        public void updateMovieSchedule(String id, RequestMovieScheduleDto request) {
 
                 MovieSchedulesEntity movieSchedule = movieScheduleRepository.findById(id)
                                 .orElseThrow(ResourceNotFoundException::new);
@@ -186,9 +184,7 @@ public class MovieScheduleService {
                                                         .build())
                                         .toList();
 
-                        bookedSeatService.createBulkBookedSeat(requestBookedSeat);
+                        bookedSeatServiceBulk.createBulkBookedSeat(requestBookedSeat);
                 }
-
-                return "Success";
         }
 }

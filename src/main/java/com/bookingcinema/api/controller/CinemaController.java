@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestCinemaDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
@@ -54,9 +55,10 @@ public class CinemaController {
     public WebResponseDto<String> createCinema(
             @RequestBody @Validated(OnCreate.class) RequestCinemaDto request) {
 
-        String cinemaData = cinemaService.createCinema(request);
+        cinemaService.createCinema(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(cinemaData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
     @PatchMapping("/{id}")
@@ -64,9 +66,10 @@ public class CinemaController {
             @PathVariable String id,
             @RequestBody RequestCinemaDto request) {
 
-        String cinemaData = cinemaService.updateCinema(id, request);
+        cinemaService.updateCinema(id, request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(cinemaData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
 }

@@ -1,5 +1,6 @@
 package com.bookingcinema.api.repository;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,4 +20,19 @@ public interface BookedSeatRepository extends JpaRepository<BookedSeatEntity, St
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT bs from BookedSeatEntity bs WHERE bs.id = :id")
     Optional<BookedSeatEntity> findByIdForUpdate(@Param("id") String id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT bs from BookedSeatEntity bs WHERE bs.movieSchedule.id = :movieScheduleId")
+    List<BookedSeatEntity> findByMovieScheduleIdForBulkUpdate(@Param("movieScheduleId") String movieScheduleId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+            SELECT bs FROM BookedSeatEntity bs
+            WHERE bs.movieSchedule.id = :movieScheduleId
+              AND bs.updatedAt <= :cutOff
+              AND bs.status = 'onselect'
+            """)
+    List<BookedSeatEntity> findExpiredSeatsForUpdate(
+            @Param("movieScheduleId") String movieScheduleId,
+            @Param("cutOff") OffsetDateTime cutOff);
 }

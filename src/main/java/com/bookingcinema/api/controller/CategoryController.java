@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestCategoryDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
@@ -51,16 +52,18 @@ public class CategoryController {
 
     @PostMapping
     public WebResponseDto<String> createCategory(@RequestBody @Validated(OnCreate.class) RequestCategoryDto request) {
-        String createCategoryData = categoryService.createCategory(request);
+        categoryService.createCategory(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(createCategoryData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
     @PatchMapping("/{id}")
     public WebResponseDto<String> upateCategory(@PathVariable String id, @RequestBody RequestCategoryDto request) {
-        String createCategoryData = categoryService.updateCategory(id, request);
+        categoryService.updateCategory(id, request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(createCategoryData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE)
+                .build();
     }
 
 }

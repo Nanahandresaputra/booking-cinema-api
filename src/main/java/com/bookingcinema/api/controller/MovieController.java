@@ -3,6 +3,7 @@ package com.bookingcinema.api.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookingcinema.api.constant.ConstantValue;
 import com.bookingcinema.api.dto.common.WebResponseDto;
 import com.bookingcinema.api.dto.request.RequestMovieDto;
 import com.bookingcinema.api.dto.request.validation.OnCreate;
@@ -52,7 +53,7 @@ public class MovieController {
     @GetMapping("/{id}")
     public WebResponseDto<ResponseMovieDto> getMethodName(
             @PathVariable String id) {
-                
+
         ResponseMovieDto movieData = movieService.getMovieDetail(id);
 
         return WebResponseDto.<ResponseMovieDto>builder().respCode(HttpStatus.OK.value())
@@ -63,16 +64,17 @@ public class MovieController {
     @PostMapping
     public WebResponseDto<String> postMethodName(@Validated(OnCreate.class) @ModelAttribute RequestMovieDto request) {
 
-        String movieData = movieService.createMovie(request);
+        movieService.createMovie(request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(movieData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE).build();
     }
+
     @PatchMapping("/{id}")
     public WebResponseDto<String> updateMovieData(@PathVariable String id, @ModelAttribute RequestMovieDto request) {
 
-        String movieData = movieService.updateMovie(id, request);
+        movieService.updateMovie(id, request);
 
-        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(movieData).build();
+        return WebResponseDto.<String>builder().respCode(HttpStatus.OK.value()).message(ConstantValue.SUCCESS_MESSAGE).build();
     }
 
 }

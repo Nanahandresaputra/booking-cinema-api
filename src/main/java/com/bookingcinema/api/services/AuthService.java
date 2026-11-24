@@ -50,7 +50,7 @@ public class AuthService {
         }
 
         @Transactional
-        public String registerCustomer(RequestUserDto request) {
+        public void registerCustomer(RequestUserDto request) {
                 UserEntity user = new UserEntity();
 
                 byte[] rawPw = Base64.getDecoder().decode(request.getPassword());
@@ -64,7 +64,5 @@ public class AuthService {
                 user.setIsActive(true);
 
                 userRepository.save(user);
-
-                return "Success";
         }
 }
