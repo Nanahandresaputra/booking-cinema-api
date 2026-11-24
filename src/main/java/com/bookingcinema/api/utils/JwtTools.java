@@ -56,10 +56,12 @@ public class JwtTools {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
+    @SuppressWarnings("null")
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
+    @SuppressWarnings("null")
     public Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
@@ -89,6 +91,5 @@ public class JwtTools {
 
         return (isUsernameMatch && !isTokenExpired(token));
     }
-
 
 }

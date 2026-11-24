@@ -1,7 +1,6 @@
 package com.bookingcinema.api.utils;
 
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;

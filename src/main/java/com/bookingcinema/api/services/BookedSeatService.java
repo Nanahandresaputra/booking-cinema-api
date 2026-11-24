@@ -1,16 +1,11 @@
 package com.bookingcinema.api.services;
 
-import java.time.Duration;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.bookingcinema.api.constant.ConstantValue;
-import com.bookingcinema.api.dto.request.RequestBookedSeatDto;
 import com.bookingcinema.api.dto.response.ResponseBookedSeatDto;
 import com.bookingcinema.api.entity.BookedSeatEntity;
 import com.bookingcinema.api.entity.MovieSchedulesEntity;
@@ -18,21 +13,18 @@ import com.bookingcinema.api.exception.InvalidStatusException;
 import com.bookingcinema.api.exception.ResourceNotFoundException;
 import com.bookingcinema.api.repository.BookedSeatRepository;
 import com.bookingcinema.api.repository.MovieScheduleRepository;
-import com.bookingcinema.api.repository.SeatLayoutRepository;
 
 @Service
 public class BookedSeatService {
         private final BookedSeatRepository bookedSeatRepository;
-        private final SeatLayoutRepository seatLayoutRepository;
         private final MovieScheduleRepository movieScheduleRepository;
         private final BookedSeatServiceBulk bookedSeatServiceBulk;
 
         public BookedSeatService(BookedSeatRepository bookedSeatRepository,
                         MovieScheduleRepository movieScheduleRepository,
-                        SeatLayoutRepository seatLayoutRepository, BookedSeatServiceBulk bookedSeatServiceBulk) {
+                        BookedSeatServiceBulk bookedSeatServiceBulk) {
                 this.bookedSeatRepository = bookedSeatRepository;
                 this.movieScheduleRepository = movieScheduleRepository;
-                this.seatLayoutRepository = seatLayoutRepository;
                 this.bookedSeatServiceBulk = bookedSeatServiceBulk;
         }
 
