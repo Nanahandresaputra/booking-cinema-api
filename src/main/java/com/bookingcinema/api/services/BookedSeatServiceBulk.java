@@ -5,6 +5,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,10 +49,11 @@ public class BookedSeatServiceBulk {
         }
 
         @Transactional
-        public void updateBulkStatusBookedSeat(MovieSchedulesEntity movieSchedulesEntity, String status) {
+        public void updateBulkStatusBookedSeat(MovieSchedulesEntity movieSchedulesEntity, String status,
+                        Optional<List<String>> bookedSeatIds) {
 
                 if (ConstantValue.BOOKED_SEAT_STATUS.ONAVALILABLE.getValue().equals(status)) {
-                        OffsetDateTime cutOff = Instant.now().minus(Duration.ofMinutes(5)).atOffset(ZoneOffset.UTC);
+                        OffsetDateTime cutOff = Instant.now().minus(Duration.ofMinutes(30)).atOffset(ZoneOffset.UTC);
 
                         List<BookedSeatEntity> expiredSeats = bookedSeatRepository
                                         .findExpiredSeatsForUpdate(movieSchedulesEntity.getId(), cutOff);
@@ -62,7 +64,8 @@ public class BookedSeatServiceBulk {
                         }
                 } else {
                         List<BookedSeatEntity> seats = bookedSeatRepository
-                                        .findByMovieScheduleIdForBulkUpdate(movieSchedulesEntity.getId());
+                                        .findSelectedSeatForBulkUpdate(movieSchedulesEntity.getId(),
+                                                        bookedSeatIds.orElseThrow(IllegalArgumentException::new));
 
                         if (!seats.isEmpty()) {
                                 seats.forEach(seat -> seat.setStatus(status));

@@ -5,41 +5,48 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
-@Data 
-@Getter 
-@Setter 
+@Data
+@Getter
+@Setter
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RequestXenditCreateInvoiceDto {
-    
-    @NotNull
-    @NotEmpty
+
+    // @NotNull
+    // @NotEmpty
     @JsonProperty("external_id")
     private String externalId;
-    
-    @NotNull
-    @NotEmpty
+
+    // @NotNull
+    // @NotEmpty
     private Integer amount;
 
-    @NotNull
-    @NotEmpty
+    // @NotNull
+    // @NotEmpty
     private XenditCustomerInfo customer;
 
-    @NotNull
-    @NotEmpty
+    // @NotNull
+    // @NotEmpty
     private String currency;
 
-    @NotNull
-    @NotEmpty
+    // @NotNull
+    // @NotEmpty
     List<XenditFeesInfo> fees;
 
-    @NotNull
-    @NotEmpty
+    // @NotNull
+    // @NotEmpty
     @JsonProperty("payment_methods")
     private List<String> paymentMethods;
+
+    // @NotNull
+    // @NotEmpty
+    private List<XenditItemInfo> items;
+
+    // @NotNull 
+    // @NotEmpty 
+    @JsonProperty("metadata")
+    private XenditMetaDataInfo metaData;
 }

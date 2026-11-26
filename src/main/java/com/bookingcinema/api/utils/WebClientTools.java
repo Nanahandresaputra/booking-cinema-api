@@ -4,6 +4,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -20,7 +21,8 @@ public class WebClientTools {
                 .build();
     }
 
-    public <R> Mono<R> getData(String url, Class<R> responseType, @Nullable Map<String, String> headers) {
+    public <T> Mono<ResponseEntity<T>> getData(String url, Class<T> responseType,
+            @Nullable Map<String, String> headers) {
         return webClient.get()
                 .uri(url)
                 .headers(h -> {
@@ -28,10 +30,10 @@ public class WebClientTools {
                         headers.forEach(h::set);
                 })
                 .retrieve()
-                .bodyToMono(responseType);
+                .toEntity(responseType);
     }
 
-    public <T, R> Mono<R> postData(String url, T bodyRequest, Class<R> responseType,
+    public <T, R> Mono<ResponseEntity<R>> postData(String url, T bodyRequest, Class<R> responseType,
             @Nullable Map<String, String> headers) {
         return webClient.post()
                 .uri(url)
@@ -41,19 +43,6 @@ public class WebClientTools {
                 })
                 .bodyValue(bodyRequest)
                 .retrieve()
-                .bodyToMono(responseType);
-    }
-
-    public <T, R> Mono<R> patchData(String url, T bodyRequest, Class<R> responseType,
-            @Nullable Map<String, String> headers) {
-        return webClient.patch()
-                .uri(url)
-                .headers(h -> {
-                    if (headers != null)
-                        headers.forEach(h::set);
-                })
-                .bodyValue(bodyRequest)
-                .retrieve()
-                .bodyToMono(responseType);
+                .toEntity(responseType);
     }
 }

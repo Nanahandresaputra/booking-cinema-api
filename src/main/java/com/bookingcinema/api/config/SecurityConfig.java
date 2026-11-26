@@ -50,7 +50,7 @@ public class SecurityConfig {
                 // .httpBasic(basic -> basic.disable());
 
                 .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login",
-                        "/auth/register").permitAll()
+                        "/auth/register", "/webhook-xendit").permitAll()
                         .requestMatchers("/users/**").hasRole("admin")
                         .anyRequest().authenticated())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

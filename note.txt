@@ -4,3 +4,6 @@ implement jwt
 
 
 nama app Showtix
+
+xendit avaliable payment methode
+https://docs.xendit.co/docs/available-payment-methods

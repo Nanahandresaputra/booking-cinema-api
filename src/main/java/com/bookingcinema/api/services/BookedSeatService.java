@@ -1,6 +1,7 @@
 package com.bookingcinema.api.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,7 +34,7 @@ public class BookedSeatService {
                                 .orElseThrow(ResourceNotFoundException::new);
 
                 bookedSeatServiceBulk.updateBulkStatusBookedSeat(movieScheduleData,
-                                ConstantValue.BOOKED_SEAT_STATUS.ONAVALILABLE.getValue());
+                                ConstantValue.BOOKED_SEAT_STATUS.ONAVALILABLE.getValue(), Optional.empty());
 
                 List<BookedSeatEntity> bookedSeatData = bookedSeatRepository.findAllByMovieSchedule(movieScheduleData);
 

@@ -26,7 +26,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class OrderItems {
+public class OrderItemsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;

@@ -22,6 +22,12 @@ public class XenditProperties {
     public String apiSecret;
 
     @Value("${xendit.username}")
-    public String username;    
-    
+    public String username;
+
+    @Value("${xendit.invoice-endpoint}")
+    public String invoiceEndpoint;
+
+    @Value("${xendit.transaction-endpoint}")
+    public String transactionEndpoint;
+
 }

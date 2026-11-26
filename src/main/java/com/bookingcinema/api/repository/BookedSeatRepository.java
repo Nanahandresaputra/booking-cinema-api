@@ -15,24 +15,31 @@ import com.bookingcinema.api.entity.MovieSchedulesEntity;
 import jakarta.persistence.LockModeType;
 
 public interface BookedSeatRepository extends JpaRepository<BookedSeatEntity, String> {
-    List<BookedSeatEntity> findAllByMovieSchedule(MovieSchedulesEntity movieSchedulesEntity);
+        List<BookedSeatEntity> findAllByMovieSchedule(MovieSchedulesEntity movieSchedulesEntity);
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT bs from BookedSeatEntity bs WHERE bs.id = :id")
-    Optional<BookedSeatEntity> findByIdForUpdate(@Param("id") String id);
+        @Lock(LockModeType.PESSIMISTIC_WRITE)
+        @Query("SELECT bs from BookedSeatEntity bs WHERE bs.id = :id ORDER BY bs.id")
+        Optional<BookedSeatEntity> findByIdForUpdate(@Param("id") String id);
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT bs from BookedSeatEntity bs WHERE bs.movieSchedule.id = :movieScheduleId")
-    List<BookedSeatEntity> findByMovieScheduleIdForBulkUpdate(@Param("movieScheduleId") String movieScheduleId);
+        @Lock(LockModeType.PESSIMISTIC_WRITE)
+        @Query("""
+                        SELECT bs
+                        FROM BookedSeatEntity bs
+                        WHERE bs.movieSchedule.id = :movieScheduleId
+                          AND bs.id IN :ids ORDER BY bs.id
+                        """)
+        List<BookedSeatEntity> findSelectedSeatForBulkUpdate(
+                        @Param("movieScheduleId") String movieScheduleId,
+                        @Param("ids") List<String> ids);
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("""
-            SELECT bs FROM BookedSeatEntity bs
-            WHERE bs.movieSchedule.id = :movieScheduleId
-              AND bs.updatedAt <= :cutOff
-              AND bs.status = 'onselect'
-            """)
-    List<BookedSeatEntity> findExpiredSeatsForUpdate(
-            @Param("movieScheduleId") String movieScheduleId,
-            @Param("cutOff") OffsetDateTime cutOff);
+        @Lock(LockModeType.PESSIMISTIC_WRITE)
+        @Query("""
+                        SELECT bs FROM BookedSeatEntity bs
+                        WHERE bs.movieSchedule.id = :movieScheduleId
+                          AND bs.updatedAt <= :cutOff
+                          AND bs.status = 'onselect' ORDER BY bs.id
+                        """)
+        List<BookedSeatEntity> findExpiredSeatsForUpdate(
+                        @Param("movieScheduleId") String movieScheduleId,
+                        @Param("cutOff") OffsetDateTime cutOff);
 }

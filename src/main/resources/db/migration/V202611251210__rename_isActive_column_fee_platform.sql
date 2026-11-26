@@ -1,0 +1,1 @@
+ALTER TABLE fee_platform RENAME COLUMN isActive TO is_active;

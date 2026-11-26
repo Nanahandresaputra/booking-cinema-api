@@ -2,6 +2,7 @@ package com.bookingcinema.api.entity;
 
 import java.time.OffsetDateTime;
 
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -33,6 +34,10 @@ public class OrdersEntity {
 
     @Column(length = 50, nullable = false)
     private String code;
+
+    @Column(name = "grand_total", nullable = false)
+    @ColumnDefault("0")
+    private Integer grandTotal;
 
     @ManyToOne
     @JoinColumn(name = "payment_method_id")

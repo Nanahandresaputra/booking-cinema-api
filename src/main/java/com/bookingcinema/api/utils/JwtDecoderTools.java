@@ -1,7 +1,11 @@
 package com.bookingcinema.api.utils;
 
+import java.nio.charset.StandardCharsets;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import com.bookingcinema.api.types.ParserJwtUserType;
 
@@ -13,8 +17,19 @@ public class JwtDecoderTools {
     @Value("${jwt.token.secret}")
     public String secretKey;
 
-    public ParserJwtUserType decodeJwtUser(String token) {
-        Claims claims = Jwts.parserBuilder().setSigningKey(secretKey.getBytes()).build().parseClaimsJws(token)
+    public static String getAuthorizationHeader() {
+        ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attributes == null) {
+            return null;
+        }
+        return attributes.getRequest().getHeader("Authorization").replace("Bearer ", "");
+    }
+
+    public ParserJwtUserType decodeJwtUser() {
+
+        String token = getAuthorizationHeader();
+
+        Claims claims = Jwts.parserBuilder().setSigningKey(secretKey).build().parseClaimsJws(token)
                 .getBody();
         ParserJwtUserType user = new ParserJwtUserType();
 
